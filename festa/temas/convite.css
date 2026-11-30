@@ -381,6 +381,13 @@ img{display:block;max-width:100%;}
 .aniv .rot{margin:0 0 8px;} .aniv .sel{display:flex;gap:8px;}
 .aniv select{flex:1;font:inherit;font-size:16px;padding:10px;min-height:44px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--creme);border:1px solid var(--linha);}
 .aniv select option{color:#111;}
+/* v22: aniversário no cadastro inicial (primeira tela do link) */
+.aniv-topo{margin:14px 16px 0;background:rgba(217,170,82,.06);}
+.aniv-topo .rot,.aniv .rot{font-family:'Cinzel',serif;font-weight:600;font-size:12.5px;letter-spacing:.16em;color:var(--ouro-2);}
+.aniv .d{color:var(--texto-2);font-size:15px;line-height:1.35;}
+.aniv-bts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.aniv-bts .bt{min-height:48px;font-size:16px;}
+.aniv-recusa-mini{display:block;margin:8px auto 0;min-height:44px;padding:0 12px;font-size:15px;color:var(--texto-2);text-decoration:underline;}
 .erro-tela{padding:28vh 26px 0;text-align:center;}
 .erro-tela h2{font-family:'Kaushan Script',cursive;font-weight:400;font-size:30px;color:var(--ouro-2);margin-bottom:10px;}
 .carregando{padding:30vh 20px;text-align:center;color:var(--texto-2);}

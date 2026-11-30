@@ -32,7 +32,7 @@
 .perfil .rodape{font-size:12.5px;line-height:1.4;color:var(--texto-2);margin-top:14px;}
 @media (prefers-reduced-motion: reduce){.perfil-bt{transition:none;}}
 </style>
-<link rel="stylesheet" id="tema-css" href="temas/convite.css?v=17a" onerror="if(!this.dataset.r){this.dataset.r=1;this.href=this.href+'&r=1'}"/>
+<link rel="stylesheet" id="tema-css" href="temas/convite.css?v=22" onerror="if(!this.dataset.r){this.dataset.r=1;this.href=this.href+'&r=1'}"/>
 </head>
 <body>
 <div id="rede" class="rede oculto">Sem internet agora. Assim que voltar, a página se atualiza.</div>
@@ -45,7 +45,7 @@
 <script>
 const SB = 'https://ujxdbktmbowtokrxxylb.supabase.co';
 const K  = 'sb_publishable_esAA71xiJkVOowMYoH0iEg_PPcb6xiP';
-const VER = 'festa-v21 27/11/2026';
+const VER = 'festa-v22 30/11/2026';
 const FOTOS_G = ['bruschette','ciabatta','fettuccine-fiorentina','gnocchi','insalata-foglie','insalata-mediterranea','pizza-4formaggi','pizza-calabresa','pizza-maiale','pizza-margherita','pizza-parma','risotto-baccala','risotto-coda','rosetta','tiramisu','giro-pizzette'];
 const SLUG = new URLSearchParams(location.search).get('e') || 'jardim-eder';
 const EQUIPE = 'https://spesso.com.br/festa/equipe/#';
@@ -207,7 +207,7 @@ function desenhar() {
     b.onclick = () => {
       if (b.dataset.aba === 'fotos') return abrirCamera();
       if (b.dataset.aba === 'perfil') return abrirPerfil();
-      aba = b.dataset.aba; desenhar(); window.scrollTo({top: 0, behavior:'smooth'});
+      aba = b.dataset.aba; anivFeito = ''; desenhar(); window.scrollTo({top: 0, behavior:'smooth'});
     };
   });
   if (aba === 'conta') aba = 'pedidos';
@@ -237,6 +237,7 @@ function desenharCardapio() {
       <button class="lado ${lado==='bebida'?'on':''}" data-lado="bebida" aria-label="Beber"><img src="img/arara.jpg" alt=""/><b>Beber</b></button>
       <button class="lado ${lado==='comida'?'on':''}" data-lado="comida" aria-label="Comer"><img src="img/onca.jpg" alt=""/><b>Comer</b></button>
     </div>
+    ${D.vitrine ? '' : anivTopoHtml()}
     ${D.vitrine ? '' : seguirTopo()}
     <div class="sent" aria-hidden="true"></div>
     <nav class="cats">
@@ -269,6 +270,7 @@ function desenharCardapio() {
   }
   ligarCasa();
   marcarCats();
+  ligarAniv();
 }
 function itemHtml(m) {
   const precos = m.opcoes.map(o => o.preco);
@@ -439,7 +441,7 @@ function desenharConta() {
       ${c.falta_minimo > 0 ? `<p class="nota">A consumação mínima é de ${brl(c.minimo)} por pessoa. O que falta pode virar um drink ou um prato.</p>` : ''}
     </div>
     ${c.falta_minimo > 0 ? `<div style="padding:18px 16px 0"><button class="bt linha" style="padding:14px;width:100%" id="usar">Usar os ${brl(c.falta_minimo)} que faltam</button></div>` : ''}
-    <div class="pagar">Para pagar, vá ao caixa e diga:<b>Mesa ${eu.pulseira}</b></div>`;
+    <div class="pagar">${eu.pulseira != null ? `Para pagar, vá ao caixa e diga:<b>Mesa ${eu.pulseira}</b>` : 'Para pagar, vá ao caixa e diga o seu nome.'}</div>`;
   const u = $('#usar'); if (u) u.onclick = () => { aba = 'cardapio'; desenhar(); window.scrollTo(0, 0); };
 }
 
@@ -1415,30 +1417,65 @@ function abrirPreReserva() {
   pintar();
 }
 
-/* aniversário (dia e mês): para convidar a fazer a festa dela aqui */
+/* aniversário (dia e mês): para convidar a fazer a festa dela aqui.
+   Renato 27/11: a pergunta vai para o cadastro inicial (a primeira tela do link, onde aparecem o nome e a mesa),
+   opcional, com "Prefiro não dizer" à vista; nunca trava o primeiro pedido. Quem ignorou e já pediu vê a
+   pergunta no fim de Pedidos ("Agora não" vale para esta visita). "Prefiro não dizer" é resposta: não pergunta
+   mais neste celular (XVI.08: recusa não vira insistência). O que ela escolheu fica guardado até salvar (P16). */
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ANIV_TXT = 'Só dia e mês. A gente quer te chamar para fazer a sua festa aqui.';
 let anivPulou = false; try { anivPulou = !!sessionStorage.getItem('festa_aniv_pulou'); } catch {}
-function anivHtml() {
-  if (!D || D.vitrine || D.eu.tem_aniversario || anivPulou) return '';
-  return `<div class="aniv" id="aniv"><div class="rot">Quando é o seu aniversário?</div>
-    <p class="d" style="margin:0 0 10px">Só dia e mês. A gente adora fazer festa e quer te chamar para a sua.</p>
-    <div class="sel"><select id="aniv-d" aria-label="dia"><option value="">dia</option>${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('')}</select>
-    <select id="aniv-m" aria-label="mês"><option value="">mês</option>${MESES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></div>
-    <div style="display:flex;gap:8px;margin-top:10px"><button class="bt ouro" id="aniv-ok">Salvar</button><button class="bt linha" id="aniv-nao">Agora não</button></div>
+const anivChave = () => 'festa_aniv_nao_' + (token || '');
+const anivRecusou = () => { try { return localStorage.getItem(anivChave()) === '1'; } catch { return false; } };
+const anivRasc = () => { try { return JSON.parse(localStorage.getItem('festa_aniv_rasc') || 'null') || {}; } catch { return {}; } };
+let anivFeito = '';      // a resposta de agora fica à vista até a próxima tela
+const anivPergunta = () => !!(D && !D.vitrine && D.eu && !D.eu.tem_aniversario && !anivRecusou());
+function anivCartao(topo) {
+  const r = anivRasc();
+  return `<div class="aniv${topo ? ' aniv-topo' : ''}" id="aniv"><div class="rot">Quando é o seu aniversário?</div>
+    <p class="d" style="margin:0 0 10px">${ANIV_TXT}</p>
+    <div class="sel"><select id="aniv-d" aria-label="dia"><option value="">dia</option>${Array.from({length:31},(_,i)=>`<option${+r.d === i + 1 ? ' selected' : ''}>${i+1}</option>`).join('')}</select>
+    <select id="aniv-m" aria-label="mês"><option value="">mês</option>${MESES.map((m,i)=>`<option value="${i+1}"${+r.m === i + 1 ? ' selected' : ''}>${m}</option>`).join('')}</select></div>
+    <div class="aniv-bts"><button class="bt ouro" id="aniv-ok">Salvar</button>
+      ${topo ? '<button class="bt linha" id="aniv-recusa">Prefiro não dizer</button>' : '<button class="bt linha" id="aniv-nao">Agora não</button>'}</div>
+    ${topo ? '' : '<button class="aniv-recusa-mini" id="aniv-recusa">Prefiro não dizer</button>'}
     <div id="aniv-msg"></div></div>`;
 }
+/* no cadastro inicial: a primeira tela do link, enquanto ela ainda não pediu nada */
+function anivTopoHtml() {
+  if (anivFeito && !D.vitrine) return `<div class="aniv aniv-topo" id="aniv">${anivFeito}</div>`;
+  if (!anivPergunta() || D.eu.liberada || (D.conta && D.conta.itens.length)) return '';
+  return anivCartao(true);
+}
+/* fim de Pedidos: só para quem pulou a pergunta do começo */
+function anivHtml() {
+  if (!anivPergunta() || anivPulou) return '';
+  return anivCartao(false);
+}
 function ligarAniv() {
-  if (!$('#aniv')) return;
-  $('#aniv-nao').onclick = () => { anivPulou = true; try { sessionStorage.setItem('festa_aniv_pulou', '1'); } catch {} $('#aniv').remove(); };
+  if (!$('#aniv') || !$('#aniv-ok')) return;
+  const guardar = () => { try { localStorage.setItem('festa_aniv_rasc', JSON.stringify({d: $('#aniv-d').value, m: $('#aniv-m').value})); } catch {} };
+  $('#aniv-d').onchange = guardar; $('#aniv-m').onchange = guardar;
+  const nao = $('#aniv-nao');
+  if (nao) nao.onclick = () => { anivPulou = true; try { sessionStorage.setItem('festa_aniv_pulou', '1'); } catch {} $('#aniv').remove(); };
+  $('#aniv-recusa').onclick = () => {
+    try { localStorage.setItem(anivChave(), '1'); localStorage.removeItem('festa_aniv_rasc'); } catch {}
+    anivFeito = '<p style="margin:0">Tudo bem. Se mudar de ideia, está no seu perfil (o círculo com a sua inicial, lá embaixo).</p>';
+    $('#aniv').innerHTML = anivFeito;
+  };
   $('#aniv-ok').onclick = async () => {
-    const d = +$('#aniv-d').value, m = +$('#aniv-m').value;
-    if (!d || !m) { $('#aniv-msg').innerHTML = '<div class="aviso">Escolha o dia e o mês.</div>'; return; }
+    const d = +$('#aniv-d').value, m = +$('#aniv-m').value, bt = $('#aniv-ok');
+    if (!d || !m) { $('#aniv-msg').innerHTML = '<div class="aviso">Escolha o dia e o mês. Ou toque em "Prefiro não dizer".</div>'; return; }
+    bt.disabled = true; bt.textContent = 'Salvando…';
     try {
       await rpc('ev_cliente_aniversario', {p_token: token, p_dia: d, p_mes: m});
       D.eu.tem_aniversario = true; EXTRA.aniv_dia = d; EXTRA.aniv_mes = m;
-      $('#aniv').innerHTML = `<p style="margin:0">Anotado: <b>${d} de ${MESES[m-1]}</b>. Grazie!</p>`;
+      try { localStorage.removeItem('festa_aniv_rasc'); } catch {}
+      anivFeito = `<p style="margin:0">Anotado: <b>${d} de ${MESES[m-1]}</b>. Grazie!</p>`;
+      $('#aniv').innerHTML = anivFeito;
     } catch (e) {
-      $('#aniv-msg').innerHTML = `<div class="aviso">${e.codigo === 'data_invalida' ? 'Essa data não existe. Confira o dia.' : 'Não consegui salvar. Tente de novo.'}</div>`;
+      bt.disabled = false; bt.textContent = 'Salvar';
+      $('#aniv-msg').innerHTML = `<div class="aviso">${e.codigo === 'data_invalida' ? 'Essa data não existe. Confira o dia.' : 'Não consegui salvar. Sua resposta continua aqui: tente de novo.'}</div>`;
     }
   };
 }
