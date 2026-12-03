@@ -4,21 +4,21 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Confraria Feminina de Vinhos · Spesso Cucina</title>
-<meta name="description" content="Tour per l'Italia — escolha o seu menu para o almoço da Confraria Feminina de Vinhos, sábado 12 de dezembro, no Spesso Cucina."/>
+<meta name="description" content="Tour per l'Italia — escolha o seu menu e as suas taças para o almoço da Confraria Feminina de Vinhos, sábado 12 de dezembro, no Spesso Cucina."/>
 <meta property="og:title" content="Confraria Feminina de Vinhos · Tour per l'Italia"/>
-<meta property="og:description" content="Sábado, 12 de dezembro, 12h. Escolha a sua entrada, o seu prato e a sua sobremesa."/>
-<meta property="og:image" content="https://spesso.com.br/cardapioevento/img/bruschette.jpg"/>
+<meta property="og:description" content="Sábado, 12 de dezembro, 12h. Escolha a sua entrada, o seu prato, a sua sobremesa e as suas duas taças."/>
+<meta property="og:image" content="https://spesso.com.br/pratos/tris-bruschette.jpg"/>
 <meta name="theme-color" content="#F6F0E1"/>
 <meta name="color-scheme" content="light"/>
 <meta name="robots" content="noindex"/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍷</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500&family=Alegreya+SC:wght@500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Alegreya+SC:wght@500;700&display=swap" rel="stylesheet"/>
 <style>
 :root{
   --ink:#1C2749; --ink-2:#3B4675; --paper:#FBF7EE; --paper-2:#F3EBD8; --gold:#B8913A;
-  --line:rgba(28,39,73,.18); --erro:#9B2C2C; --verde:#2F6B3A; --vinho:#6E1F2C;
+  --line:rgba(28,39,73,.18); --erro:#9B2C2C; --vinho:#6E1F2C;
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0}
@@ -31,15 +31,15 @@ body{background:var(--paper);color:var(--ink);font:400 18px/1.45 Alegreya,Georgi
 .sub{font:500 12px/1 'Alegreya SC',serif;letter-spacing:.42em;color:var(--gold);margin:6px 0 14px}
 .titulo{font:700 23px/1.15 Alegreya,serif}
 .tour{font:italic 500 19px/1.3 Alegreya,serif;color:var(--ink-2);margin-top:2px}
-.tour b{font-weight:500;letter-spacing:-.1em}
 .quando{font-size:15px;color:var(--ink-2);margin-top:10px}
 .passos{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
-.passos i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.passos i{width:24px;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
 .passos i.on{background:var(--ink)}
 h2{font:700 13px/1 'Alegreya SC',serif;letter-spacing:.28em;text-align:center;color:var(--gold);margin-bottom:6px}
-.pergunta{font:700 22px/1.2 Alegreya,serif;text-align:center;margin-bottom:18px}
-label.campo{display:block;margin-bottom:16px}
-label.campo span{display:block;font-size:15px;color:var(--ink-2);margin-bottom:6px}
+.pergunta{font:700 22px/1.2 Alegreya,serif;text-align:center;margin-bottom:6px}
+.explica{font-size:15px;color:var(--ink-2);text-align:center;margin-bottom:18px}
+label.campo,div.campo{display:block;margin-bottom:16px}
+.rot{display:block;font-size:15px;color:var(--ink-2);margin-bottom:6px}
 input,select,textarea{width:100%;font:500 18px/1.2 Alegreya,serif;color:var(--ink);background:#fff;
   border:1px solid var(--line);border-radius:10px;padding:13px 14px;appearance:none;-webkit-appearance:none}
 textarea{min-height:72px;resize:vertical;font-size:17px}
@@ -47,44 +47,33 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-off
 .dupla{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
 select{background:#fff url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%231C2749' stroke-width='1.6'/></svg>") no-repeat right 14px center;padding-right:34px}
 .nota{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.35}
-.opcoes{display:grid;gap:12px}
+.opcoes{display:grid;gap:16px}
 .op{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;
-  padding:16px 16px 15px 52px;position:relative;cursor:pointer;color:inherit;font:inherit;
-  transition:border-color .15s,box-shadow .15s,transform .1s}
-.op:active{transform:scale(.985)}
-.op::before{content:'';position:absolute;left:17px;top:19px;width:20px;height:20px;border-radius:50%;
-  border:1.5px solid var(--ink-2);background:#fff}
-.op.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.op.sel::before{background:var(--ink);box-shadow:inset 0 0 0 4px #fff}
-.op .n{font:700 19px/1.2 Alegreya,serif;display:block}
-.op .d{font-size:15px;color:var(--ink-2);display:block;margin-top:3px}
-.op img{display:block;width:100%;height:150px;object-fit:cover;border-radius:9px;margin-top:12px}
+  position:relative;cursor:pointer;color:inherit;font:inherit;transition:border-color .15s,box-shadow .15s,transform .1s}
+.op:active{transform:scale(.99)}
 .acoes{display:flex;gap:10px;margin-top:24px}
 button.b{flex:1;font:700 17px/1 Alegreya,serif;border-radius:12px;padding:16px 14px;cursor:pointer;border:1px solid var(--ink)}
 .b.pri{background:var(--ink);color:var(--paper)}
 .b.pri:disabled{opacity:.35;cursor:default}
 .b.sec{background:transparent;color:var(--ink);flex:0 0 auto;padding-inline:18px}
+.b.lado{width:100%;margin-top:12px;background:transparent;color:var(--ink-2);border-color:var(--line);font-weight:600}
 .erro{color:var(--erro);font-size:15px;margin-top:10px;min-height:1px}
 .resumo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px}
-.resumo div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.resumo div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .resumo div:last-child{border-bottom:0}
-.resumo dt{font:500 12px/1.6 'Alegreya SC',serif;letter-spacing:.18em;color:var(--gold);flex:0 0 auto}
+.resumo dt{font:500 12px/1.6 'Alegreya SC',serif;letter-spacing:.16em;color:var(--gold);flex:0 0 auto}
 .resumo dd{text-align:right;font-weight:500}
 .resumo dd a{color:var(--ink-2);font-size:14px}
-.vinhos{margin-top:22px;padding:16px;border-radius:14px;background:var(--paper-2);font-size:15px;text-align:center}
-.vinhos b{font:700 12px/1 'Alegreya SC',serif;letter-spacing:.24em;color:var(--vinho);display:block;margin-bottom:8px}
-.vinhos ul{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-weight:700}
-.vinhos ul span{font-weight:400;color:var(--ink-2)}
 .fim{text-align:center;padding-top:8px}
 .fim .selo{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;margin:0 auto 14px;font-size:30px}
 .fim h3{font:700 24px/1.2 Alegreya,serif;margin-bottom:6px}
 .fim p{color:var(--ink-2)}
 .rodape{text-align:center;font-size:13px;color:var(--ink-2);margin-top:34px;line-height:1.5}
-.oculto{display:none!important}
 .tela{animation:entra .28s ease-out}
 @keyframes entra{from{transform:translateY(8px)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.tela{animation:none}.op{transition:none}}
 </style>
+<link rel="stylesheet" href="/pratos/pratos.css?v=1"/>
 </head>
 <body>
 <main class="pg">
@@ -102,42 +91,70 @@ button.b{flex:1;font:700 17px/1 Alegreya,serif;border-radius:12px;padding:16px 1
   <p class="rodape">Spesso Cucina · Av. Praia de Botafogo, 228 · Botafogo<br/>Dúvidas: (21) 98028-1500</p>
 </main>
 
+<script src="/pratos/pratos.js?v=1"></script>
 <script>
 const SB = 'https://ujxdbktmbowtokrxxylb.supabase.co';
 const K  = 'sb_publishable_esAA71xiJkVOowMYoH0iEg_PPcb6xiP';
 const EVENTO = 'confraria-vinhos';
-const VER = 'confraria-v1 03/12/2026';
-const IMG = 'https://spesso.com.br/cardapioevento/img/';
+const VER = 'confraria-v2 03/12/2026';
+const FOTOS = '/pratos/';
+const CAT = window.PRATOS_SPESSO;
 
-const PRATOS = {
-  entrada: { titulo:'Entrada', pergunta:'Qual entrada você prefere?', ops:[
-    {id:'bruschette', n:'Tris di Bruschette', d:'Três bruschettas nos sabores de pomodoro, funghi e caponata.', img:'bruschette.jpg'},
-    {id:'carpaccio', n:'Carpaccio di Manzo', d:'Finas lâminas de carne bovina, com molho da casa e folhas frescas.'}]},
-  principal: { titulo:'Principal', pergunta:'E o prato principal?', ops:[
-    {id:'risotto-gamberi', n:'Risotto ai Gamberi con Peperoncino', d:'Risoto de camarões salteados, pimenta dedo-de-moça e toque de vinho branco.'},
-    {id:'fettuccine-fiorentina', n:'Fettuccine alla Fiorentina', d:'Fettuccine com molho roti, iscas de filé mignon e espinafre.', img:'fettuccine-fiorentina.jpg'},
-    {id:'sobrecoxa-tartufata', n:'Sobrecoxa Tartufata con Insalata di Pere', d:'Sobrecoxa de frango trufada, com salada de folhas, rúcula, pera, gorgonzola e nozes.'}]},
-  sobremesa: { titulo:'Sobremesa', pergunta:'Para fechar, a sobremesa:', ops:[
-    {id:'tiramisu', n:'Tiramisù Tradizionale', d:'O clássico tiramisù italiano.', img:'tiramisu.jpg'},
-    {id:'panna-cotta', n:'Panna Cotta ai Frutti di Bosco', d:'Panna cotta com frutas do bosque.'}]}
+const TEMPOS = {
+  entrada:   {titulo:'Entrada',   pergunta:'Qual entrada você prefere?',  ids:['bruschette','carpaccio']},
+  principal: {titulo:'Principal', pergunta:'E o prato principal?',        ids:['risotto-gamberi','fettuccine-fiorentina','sobrecoxa-tartufata']},
+  sobremesa: {titulo:'Sobremesa', pergunta:'Para fechar, a sobremesa:',   ids:['tiramisu','panna-cotta']}
 };
-const ETAPAS = ['voce','entrada','principal','sobremesa','confere'];
+const TACAS = 2;
+const VINHOS = [
+  {id:'pinot-grigio', n:'Pinot Grigio', sub:'Terre Siciliane IGT · Sicília', img:'img/pinot-grigio.jpg',
+   chips:['Branco','Uva Pinot Grigio','12% vol.','Servir a 7–10 °C'],
+   cor:'Amarelo-dourado com reflexos esverdeados.',
+   aroma:'Notas frutadas frescas e intensas de maçã e pera, com um toque cítrico que evolui para um delicado buquê floral.',
+   sabor:'Fresco e frutado, muito limpo e vibrante.',
+   harm:'Pratos leves à base de frango, peixes, ou como aperitivo.',
+   mais:[['Vinificação','As uvas vêm da ensolarada ilha da Sicília. Na maturação perfeita, são suavemente prensadas para preservar o aroma e a frescura, e fermentam em tanques a 14 °C por cerca de 15 dias.'],
+         ['Safra 2024','Um ano de seca: menor rendimento, porém uvas mais maduras, colhidas bem cedo (meados de julho) para preservar o caráter fresco, com sabores concentrados e acidez equilibrada.'],
+         ['O diferencial','Os Pinot Grigios mais conhecidos vêm do norte da Itália, leves e refrescantes. Este é da Sicília, de clima mediterrâneo mais quente: uvas mais maduras, corpo mais cheio, textura mais rica e aromas de frutas tropicais, como abacaxi e manga, com toques de pêssego e notas florais.']]},
+  {id:'chianti', n:'Chianti', sub:'DOCG · Toscana', img:'img/chianti.jpg',
+   chips:['Tinto','Sangiovese e outras tintas','12% vol.','Servir a 16–18 °C'],
+   cor:'Vermelho-rubi vibrante, tendendo ao granada com o envelhecimento.',
+   aroma:'Buquê intenso e característico, com notas frutadas, fragrância de violeta e um leve toque de cerejas.',
+   sabor:'Seco, equilibrado e vivaz, com taninos suaves que evoluem para uma textura aveludada.',
+   harm:'Massas com molhos condimentados, assados, carnes grelhadas e filé de vitela.',
+   mais:[['Vinificação','Uvas da área DOCG de Chianti, desengaçadas e prensadas. Tudo em tanques de aço inox: fermentação alcoólica em temperatura controlada e depois a malolática, que reduz a acidez e dá mais maciez e corpo. Engarrafado na primavera seguinte.'],
+         ['Curiosidade','A história do Chianti remonta a 1872, quando o político florentino Bettino Ricasoli criou a receita que virou símbolo da Toscana, um vinho capaz de competir com os grandes franceses. Hoje é um dos vinhos mais reconhecidos da Itália.']]},
+  {id:'primitivo', n:'Primitivo', sub:'Puglia IGT · Apúlia', img:'img/primitivo.jpg',
+   chips:['Tinto','Uva Primitivo','13% vol.','Servir a 16–18 °C'],
+   cor:'Vermelho-rubi escuro e intenso.',
+   aroma:'Notas de alcatrão, alcaçuz e frutas vermelhas.',
+   sabor:'Encorpado, quente e frutado, com taninos firmes.',
+   harm:'Carnes grelhadas e condimentadas, assados e ravióli recheado com molho de tomate rico.',
+   mais:[['Vinificação','Uvas da Apúlia colhidas totalmente maduras, desengaçadas e fermentadas com as cascas em tanques de aço inox, entre 23 e 25 °C, pelo método tradicional.'],
+         ['Curiosidade','A Primitivo é cultivada na Apúlia, o “salto da bota” da Itália, desde o século XVIII. O DNA mostrou que é a mesma uva que as croatas Crljenak Kaštelanski e Tribidrag, e que nos Estados Unidos ficou conhecida como Zinfandel.']]}
+];
+const ETAPAS = ['voce','entrada','principal','sobremesa','vinhos','confere'];
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const DIAS_MES = [31,29,31,30,31,30,31,31,30,31,30,31];
 const ERROS = {
   nome_invalido:'Confira o seu nome.', telefone_invalido:'Confira o celular, com DDD.',
-  aniversario_invalido:'Confira o dia e o mês do aniversário.', escolha_fechada:'As escolhas para este evento já foram encerradas. Fale com a gente pelo (21) 98028-1500.',
+  aniversario_invalido:'Confira o dia e o mês do aniversário.', vinhos_invalidos:'Confira as taças: até duas no total.',
+  escolha_fechada:'As escolhas para este evento já foram encerradas. Fale com a gente pelo (21) 98028-1500.',
   evento_nao_existe:'Não encontramos o evento. Fale com a gente pelo (21) 98028-1500.'
 };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const prato = (k,id) => PRATOS[k].ops.find(o => o.id === id);
-const fmtTel = v => { const d = v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);
+const nomePrato = id => (CAT[id] || {}).it || '';
+const telLimpo = v => v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);
+const fmtTel = v => { const d = telLimpo(v);
   if (d.length < 3) return d; if (d.length < 7) return `(${d.slice(0,2)}) ${d.slice(2)}`;
   return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; };
+const somaTacas = v => Object.values(v || {}).reduce((a,b) => a + b, 0);
+const textoVinhos = v => { const s = VINHOS.filter(x => (v||{})[x.id]).map(x => v[x.id] > 1 ? `${x.n} ×${v[x.id]}` : x.n);
+  return s.length ? s.join(' + ') : 'Sem vinho'; };
 
-let st = {nome:'', tel:'', dia:'', mes:'', entrada:'', principal:'', sobremesa:'', obs:''};
+let st = {nome:'', tel:'', dia:'', mes:'', entrada:'', principal:'', sobremesa:'', vinhos:null, obs:''};
 let etapa = 'voce', enviada = false;
 try { const g = JSON.parse(localStorage.getItem('confraria_escolha') || 'null'); if (g) { st = {...st, ...g.st}; enviada = !!g.enviada; } } catch {}
 const guarda = () => { try { localStorage.setItem('confraria_escolha', JSON.stringify({st, enviada})); } catch {} };
@@ -152,7 +169,7 @@ async function rpc(nome, args) {
 
 function passos() {
   const i = ETAPAS.indexOf(etapa);
-  $('#passos').innerHTML = etapa === 'pronto' ? '' : ETAPAS.map((_,k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
+  $('#passos').innerHTML = i < 0 ? '' : ETAPAS.map((_,k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
 }
 function ir(e) { etapa = e; render(); window.scrollTo({top:0, behavior:'smooth'}); }
 
@@ -164,11 +181,12 @@ function render() {
     app.innerHTML = `<div class="tela">
       <h2>BENVENUTA</h2>
       <p class="pergunta">Primeiro, conte quem é você</p>
-      <label class="campo"><span>Seu nome</span>
+      <p class="explica">Depois você escolhe entrada, prato, sobremesa e as suas duas taças.</p>
+      <label class="campo"><span class="rot">Seu nome</span>
         <input id="nome" autocomplete="name" autocapitalize="words" maxlength="80" value="${esc(st.nome)}" placeholder="Nome e sobrenome"/></label>
-      <label class="campo"><span>Seu celular (WhatsApp)</span>
+      <label class="campo"><span class="rot">Seu celular (WhatsApp)</span>
         <input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(fmtTel(st.tel))}" placeholder="(21) 99999-9999"/></label>
-      <div class="campo"><span style="display:block;font-size:15px;color:var(--ink-2);margin-bottom:6px">Seu aniversário</span>
+      <div class="campo"><span class="rot">Seu aniversário</span>
         <div class="dupla">
           <select id="dia" aria-label="Dia"><option value="">Dia</option>${Array.from({length:dias},(_,k)=>`<option ${+st.dia===k+1?'selected':''}>${k+1}</option>`).join('')}</select>
           <select id="mes" aria-label="Mês"><option value="">Mês</option>${MESES.map((m,k)=>`<option value="${k+1}" ${+st.mes===k+1?'selected':''}>${m}</option>`).join('')}</select>
@@ -177,42 +195,78 @@ function render() {
       </div>
       <p class="erro" id="erro"></p>
       <div class="acoes"><button class="b pri" id="seguir">Escolher o menu</button></div></div>`;
-    const sync = () => { st.nome = $('#nome').value; st.tel = $('#tel').value.replace(/\D/g,''); st.dia = $('#dia').value; st.mes = $('#mes').value; guarda(); };
+    const sync = () => { st.nome = $('#nome').value; st.tel = telLimpo($('#tel').value); st.dia = $('#dia').value; st.mes = $('#mes').value; guarda(); };
     $('#tel').addEventListener('input', e => { const p = e.target.selectionStart === e.target.value.length; e.target.value = fmtTel(e.target.value); if (p) e.target.setSelectionRange(99,99); sync(); });
     $('#nome').addEventListener('input', sync); $('#dia').addEventListener('change', sync);
     $('#mes').addEventListener('change', () => { sync(); if (+st.dia > DIAS_MES[st.mes-1]) st.dia = ''; render(); });
     $('#seguir').onclick = () => {
       sync();
-      const tel = st.tel.replace(/^55(?=\d{10,11}$)/,'');
       const erro = st.nome.trim().length < 2 ? 'Escreva o seu nome.'
-        : !/^\d{10,11}$/.test(tel) ? 'Escreva o celular com DDD.'
+        : !/^\d{10,11}$/.test(st.tel) ? 'Escreva o celular com DDD.'
         : !st.dia || !st.mes ? 'Escolha o dia e o mês do seu aniversário.' : '';
       if (erro) { $('#erro').textContent = erro; return; }
       ir('entrada');
     };
     return;
   }
-  if (PRATOS[etapa]) {
-    const k = etapa, P = PRATOS[k];
+  if (TEMPOS[etapa]) {
+    const k = etapa, T = TEMPOS[k];
     const ant = ETAPAS[ETAPAS.indexOf(k)-1], prox = ETAPAS[ETAPAS.indexOf(k)+1];
     app.innerHTML = `<div class="tela">
-      <h2>${P.titulo.toUpperCase()}</h2>
-      <p class="pergunta">${P.pergunta}</p>
-      <div class="opcoes" role="radiogroup">${P.ops.map(o => `
-        <button class="op ${st[k]===o.id?'sel':''}" role="radio" aria-checked="${st[k]===o.id}" data-id="${o.id}">
-          <span class="n">${o.n}</span><span class="d">${o.d}</span>
-          ${o.img ? `<img src="${IMG+o.img}" alt="" loading="lazy"/>` : ''}
-        </button>`).join('')}</div>
+      <h2>${T.titulo.toUpperCase()}</h2>
+      <p class="pergunta">${T.pergunta}</p>
+      <p class="explica">Toque no prato que você quer.</p>
+      <div class="opcoes" role="radiogroup">${T.ids.map(id => cardPrato(id, CAT[id], st[k] === id, FOTOS)).join('')}</div>
       <div class="acoes"><button class="b sec" id="volta">Voltar</button>
         <button class="b pri" id="seguir" ${st[k]?'':'disabled'}>Continuar</button></div></div>`;
     app.querySelectorAll('.op').forEach(b => b.onclick = () => {
       st[k] = b.dataset.id; guarda();
       app.querySelectorAll('.op').forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', x === b); });
       $('#seguir').disabled = false;
-      setTimeout(() => { if (etapa === k) ir(prox); }, 260);
+      setTimeout(() => { if (etapa === k) ir(prox); }, 450);
     });
     $('#volta').onclick = () => ir(ant);
     $('#seguir').onclick = () => ir(prox);
+    return;
+  }
+  if (etapa === 'vinhos') {
+    const v = {...(st.vinhos || {})};
+    const desenha = () => {
+      const s = somaTacas(v), falta = TACAS - s;
+      app.innerHTML = `<div class="tela">
+        <h2>HARMONIZAÇÃO · PIETRAMERANA</h2>
+        <p class="pergunta">Escolha as suas duas taças</p>
+        <p class="explica">Taças de 150 ml. Pode ser uma de cada ou duas do mesmo vinho.</p>
+        <div class="contador" aria-live="polite"><span class="tacas">${'🍷'.repeat(s)}${'○'.repeat(falta)}</span><br/>
+          ${s === TACAS ? 'Suas duas taças estão escolhidas' : falta === 1 ? 'Falta escolher 1 taça' : 'Escolha 2 taças'}</div>
+        <div class="opcoes">${VINHOS.map(w => `
+          <div class="vinho ${v[w.id] ? 'on' : ''}">
+            <div class="topo-v"><img class="garrafa" src="${w.img}" alt="Garrafa de ${w.n}"/>
+              <div><div class="cas">PIETRAMERANA</div><div class="nv">${w.n}</div><div class="sv">${w.sub}</div>
+                <div class="chips">${w.chips.map(c => `<span>${c}</span>`).join('')}</div></div></div>
+            <div class="notas"><span><b>Aroma</b>${w.aroma}</span><span><b>Sabor</b>${w.sabor}</span><span><b>Harmoniza com</b>${w.harm}</span></div>
+            <details><summary>Saiba mais sobre o ${w.n}</summary>
+              <p><b>Cor</b>${w.cor}</p>${w.mais.map(([t,x]) => `<p><b>${t}</b>${x}</p>`).join('')}</details>
+            <div class="passo-taca"><span class="rot-t">${v[w.id] ? (v[w.id] > 1 ? `${v[w.id]} taças` : '1 taça') : 'Nenhuma taça'}</span>
+              <span class="ctl"><button data-menos="${w.id}" aria-label="Uma taça a menos de ${w.n}" ${v[w.id] ? '' : 'disabled'}>−</button>
+                <span class="q">${v[w.id] || 0}</span>
+                <button data-mais="${w.id}" aria-label="Uma taça a mais de ${w.n}" ${s < TACAS ? '' : 'disabled'}>+</button></span></div>
+          </div>`).join('')}</div>
+        <button class="b lado" id="sem">Não vou tomar vinho</button>
+        <div class="acoes"><button class="b sec" id="volta">Voltar</button>
+          <button class="b pri" id="seguir" ${s ? '' : 'disabled'}>${s === 1 ? 'Continuar com 1 taça' : 'Continuar'}</button></div></div>`;
+      app.querySelectorAll('[data-mais]').forEach(b => b.onclick = () => { const id = b.dataset.mais;
+        if (somaTacas(v) < TACAS) { v[id] = (v[id] || 0) + 1; st.vinhos = {...v}; guarda(); desenha(); } });
+      app.querySelectorAll('[data-menos]').forEach(b => b.onclick = () => { const id = b.dataset.menos;
+        if (v[id]) { v[id]--; if (!v[id]) delete v[id]; st.vinhos = {...v}; guarda(); desenha(); } });
+      app.querySelectorAll('details').forEach((d,i) => d.addEventListener('toggle', () => { abertos[i] = d.open; }));
+      app.querySelectorAll('details').forEach((d,i) => { if (abertos[i]) d.open = true; });
+      $('#sem').onclick = () => { st.vinhos = {}; guarda(); ir('confere'); };
+      $('#volta').onclick = () => ir('sobremesa');
+      $('#seguir').onclick = () => { st.vinhos = {...v}; guarda(); ir('confere'); };
+    };
+    const abertos = [];
+    desenha();
     return;
   }
   if (etapa === 'confere') {
@@ -220,25 +274,26 @@ function render() {
     app.innerHTML = `<div class="tela">
       <h2>QUASE LÁ</h2>
       <p class="pergunta">Confira o seu menu</p>
-      <dl class="resumo">
+      <dl class="resumo" style="margin-top:14px">
         ${linha('VOCÊ', `${st.nome.trim()} · ${fmtTel(st.tel)}`, 'voce')}
         ${linha('ANIVERSÁRIO', `${+st.dia} de ${MESES[st.mes-1]}`, 'voce')}
-        ${linha('ENTRADA', prato('entrada', st.entrada).n, 'entrada')}
-        ${linha('PRINCIPAL', prato('principal', st.principal).n, 'principal')}
-        ${linha('SOBREMESA', prato('sobremesa', st.sobremesa).n, 'sobremesa')}
+        ${linha('ENTRADA', nomePrato(st.entrada), 'entrada')}
+        ${linha('PRINCIPAL', nomePrato(st.principal), 'principal')}
+        ${linha('SOBREMESA', nomePrato(st.sobremesa), 'sobremesa')}
+        ${linha('TAÇAS', textoVinhos(st.vinhos), 'vinhos')}
       </dl>
-      <label class="campo" style="margin-top:18px"><span>Alguma alergia ou restrição? (opcional)</span>
+      <label class="campo" style="margin-top:18px"><span class="rot">Alguma alergia ou restrição? (opcional)</span>
         <textarea id="obs" maxlength="300" placeholder="Ex.: alergia a frutos do mar">${esc(st.obs)}</textarea></label>
       <p class="erro" id="erro"></p>
       <div class="acoes"><button class="b sec" id="volta">Voltar</button><button class="b pri" id="enviar">Confirmar meu menu</button></div></div>`;
     app.querySelectorAll('[data-ed]').forEach(a => a.onclick = e => { e.preventDefault(); ir(a.dataset.ed); });
     $('#obs').addEventListener('input', e => { st.obs = e.target.value; guarda(); });
-    $('#volta').onclick = () => ir('sobremesa');
+    $('#volta').onclick = () => ir('vinhos');
     $('#enviar').onclick = async () => {
       const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…'; $('#erro').textContent = '';
       try {
         await rpc('ev_escolha_salvar', {p_evento:EVENTO, p_nome:st.nome, p_telefone:st.tel, p_dia:+st.dia, p_mes:+st.mes,
-          p_entrada:st.entrada, p_principal:st.principal, p_sobremesa:st.sobremesa, p_obs:st.obs});
+          p_entrada:st.entrada, p_principal:st.principal, p_sobremesa:st.sobremesa, p_vinhos:st.vinhos || {}, p_obs:st.obs});
         enviada = true; guarda(); ir('pronto');
       } catch (e) {
         $('#erro').textContent = ERROS[e.message] || 'Não conseguimos enviar agora. Confira a internet e tente de novo.';
@@ -254,19 +309,18 @@ function render() {
       <h3>Grazie, ${esc(nome)}!</h3>
       <p>Seu menu está guardado. Até sábado, 12 de dezembro, ao meio-dia.</p>
       <dl class="resumo" style="margin-top:20px;text-align:left">
-        <div><dt>ENTRADA</dt><dd>${prato('entrada', st.entrada).n}</dd></div>
-        <div><dt>PRINCIPAL</dt><dd>${prato('principal', st.principal).n}</dd></div>
-        <div><dt>SOBREMESA</dt><dd>${prato('sobremesa', st.sobremesa).n}</dd></div>
+        <div><dt>ENTRADA</dt><dd>${nomePrato(st.entrada)}</dd></div>
+        <div><dt>PRINCIPAL</dt><dd>${nomePrato(st.principal)}</dd></div>
+        <div><dt>SOBREMESA</dt><dd>${nomePrato(st.sobremesa)}</dd></div>
+        <div><dt>TAÇAS</dt><dd>${textoVinhos(st.vinhos)}</dd></div>
       </dl>
-      <div class="vinhos"><b>HARMONIZAÇÃO · PIETRAMERANA</b>
-        <ul><li>Pinot Grigio <span>Sicília</span></li><li>Chianti <span>Toscana</span></li><li>Primitivo <span>Puglia</span></li></ul>
-        Duas taças por convidada, escolhidas na hora, à mesa.</div>
       <div class="acoes"><button class="b sec" id="mudar" style="flex:1">Mudar minha escolha</button></div></div>`;
     $('#mudar').onclick = () => ir('entrada');
   }
 }
 
-if (enviada && st.entrada && st.principal && st.sobremesa) etapa = 'pronto';
+/* quem escolheu antes dos vinhos entrarem na página volta para escolher as taças */
+if (enviada && st.entrada && st.principal && st.sobremesa) etapa = st.vinhos ? 'pronto' : 'vinhos';
 render();
 </script>
 </body>

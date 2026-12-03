@@ -36,6 +36,9 @@ const SB='https://ujxdbktmbowtokrxxylb.supabase.co', K='sb_publishable_esAA71xiJ
 const NOMES={bruschette:'Tris di Bruschette',carpaccio:'Carpaccio di Manzo','risotto-gamberi':'Risotto ai Gamberi',
   'fettuccine-fiorentina':'Fettuccine alla Fiorentina','sobrecoxa-tartufata':'Sobrecoxa Tartufata',tiramisu:'Tiramisù','panna-cotta':'Panna Cotta'};
 const GRUPOS={entrada:['bruschette','carpaccio'],principal:['risotto-gamberi','fettuccine-fiorentina','sobrecoxa-tartufata'],sobremesa:['tiramisu','panna-cotta']};
+const VINHOS=[['pinot-grigio','Pinot Grigio','branco'],['chianti','Chianti','tinto'],['primitivo','Primitivo','tinto']];
+const TACAS_GARRAFA=5; // 750 ml / 150 ml
+const txtV=v=>!v?'(não escolheu)':Object.keys(v).length?VINHOS.filter(w=>v[w[0]]).map(w=>v[w[0]]>1?`${w[1]} ×${v[w[0]]}`:w[1]).join(' + '):'Sem vinho';
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const tel=d=>d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
@@ -47,7 +50,18 @@ async function carrega(){
     body:JSON.stringify({p_evento:'confraria-vinhos',p_chave:k})});
   const j=await r.json().catch(()=>null);
   if(!r.ok){document.getElementById('app').innerHTML=`<p class="erro">${j&&j.message==='sem_acesso'?'Link sem a chave certa.':'Não carregou. Tente de novo.'}</p>`;return;}
-  dados=j; mostra();
+  dados=j; CONV=j.convidadas||38; mostra();
+}
+let CONV=38;
+function vinhos(P){
+  const com=P.filter(p=>p.vinhos), sem=com.filter(p=>!Object.keys(p.vinhos).length).length, falta=P.length-com.length;
+  const tot=id=>com.reduce((a,p)=>a+((p.vinhos||{})[id]||0),0);
+  const todas=VINHOS.reduce((a,w)=>a+tot(w[0]),0);
+  return `<div class="card" style="max-width:520px">${VINHOS.map(w=>{const n=tot(w[0]);
+    return `<div><span>${w[1]} <small style="color:var(--ink-2)">${w[2]}</small></span><span>${n} taça${n===1?'':'s'} · ${Math.ceil(n/TACAS_GARRAFA)} garrafa${Math.ceil(n/TACAS_GARRAFA)===1?'':'s'}</span></div>`;}).join('')}
+    <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Total</span><span>${todas} taças</span></div>
+    <p style="font-size:13px;color:var(--ink-2);margin-top:6px">Garrafa de 750 ml = 5 taças de 150 ml (arredondado para cima). ${sem} ${sem===1?'não vai':'não vão'} tomar vinho${falta?`; ${falta} escolheram antes de a página ter os vinhos`:''}. Quem ainda não escolheu não entra na conta.</p>
+    ${com.length>=5&&com.length<CONV?`<p style="font-size:13px;color:var(--ink-2);margin-top:6px"><b>Projeção para ${CONV}</b> (mesma proporção das ${com.length} que já escolheram, é estimativa): ${VINHOS.map(w=>{const n=Math.round(tot(w[0])*CONV/com.length);return `${w[1]} ${n} taças ≈ ${Math.ceil(n/TACAS_GARRAFA)} garrafas`;}).join(' · ')}.</p>`:''}</div>`;
 }
 function mostra(){
   const P=dados.pessoas;
@@ -56,15 +70,16 @@ function mostra(){
     <h1>${esc(dados.titulo)}</h1>
     <p class="sub">Sábado, 12/12/2026 · <b>${P.length}</b> de ${dados.convidadas} convidadas escolheram · conferido ${hora(dados.agora)}</p>
     <h2>PARA A COZINHA</h2><div class="grade">${['entrada','principal','sobremesa'].map(card).join('')}</div>
+    <h2>VINHOS · SAÍDA PREVISTA</h2>${vinhos(P)}
     <h2>QUEM ESCOLHEU</h2>
-    <div class="tab"><table><thead><tr><th>Nome</th><th>Celular</th><th>Aniv.</th><th>Entrada</th><th>Principal</th><th>Sobremesa</th><th>Restrição</th></tr></thead><tbody>
-    ${P.map(p=>`<tr><td>${esc(p.nome)}</td><td>${tel(p.telefone)}</td><td>${p.aniv_dia}/${MESES[p.aniv_mes-1]}</td><td>${NOMES[p.entrada]}</td><td>${NOMES[p.principal]}</td><td>${NOMES[p.sobremesa]}</td><td class="obs">${esc(p.obs||'')}</td></tr>`).join('')||'<tr><td colspan="7">Ninguém escolheu ainda.</td></tr>'}
+    <div class="tab"><table><thead><tr><th>Nome</th><th>Celular</th><th>Aniv.</th><th>Entrada</th><th>Principal</th><th>Sobremesa</th><th>Taças</th><th>Restrição</th></tr></thead><tbody>
+    ${P.map(p=>`<tr><td>${esc(p.nome)}</td><td>${tel(p.telefone)}</td><td>${p.aniv_dia}/${MESES[p.aniv_mes-1]}</td><td>${NOMES[p.entrada]}</td><td>${NOMES[p.principal]}</td><td>${NOMES[p.sobremesa]}</td><td>${txtV(p.vinhos)}</td><td class="obs">${esc(p.obs||'')}</td></tr>`).join('')||'<tr><td colspan="8">Ninguém escolheu ainda.</td></tr>'}
     </tbody></table></div>
     <button id="csv">Baixar planilha (CSV)</button>`;
   document.getElementById('csv').onclick=()=>{
     const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-    const linhas=[['Nome','Celular','Aniversario','Entrada','Principal','Sobremesa','Restricao','Atualizado'],
-      ...P.map(p=>[p.nome,tel(p.telefone),`${p.aniv_dia}/${p.aniv_mes}`,NOMES[p.entrada],NOMES[p.principal],NOMES[p.sobremesa],p.obs||'',hora(p.atualizado_em)])];
+    const linhas=[['Nome','Celular','Aniversario','Entrada','Principal','Sobremesa','Tacas','Restricao','Atualizado'],
+      ...P.map(p=>[p.nome,tel(p.telefone),`${p.aniv_dia}/${p.aniv_mes}`,NOMES[p.entrada],NOMES[p.principal],NOMES[p.sobremesa],txtV(p.vinhos),p.obs||'',hora(p.atualizado_em)])];
     const b=new Blob(['﻿'+linhas.map(l=>l.map(q).join(';')).join('\n')],{type:'text/csv'});
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='confraria-escolhas.csv';a.click();
   };

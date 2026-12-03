@@ -1,0 +1,49 @@
+/* cards de prato e de vinho das páginas de escolha dos eventos */
+.op.prato{padding:0;overflow:hidden;border-radius:16px}
+.op.prato::before{display:none}
+.op.prato.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.prato .foto{display:block;aspect-ratio:4/3;background:var(--paper-2);position:relative;overflow:hidden}
+.prato .foto img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.prato .foto.vazia{aspect-ratio:16/7;display:grid;place-content:center;justify-items:center;gap:4px;
+  background:var(--paper-2) radial-gradient(circle at 50% 40%,rgba(184,145,58,.14),transparent 60%)}
+.prato .foto.vazia .mono{font:700 38px/1 'Alegreya SC',serif;color:var(--gold)}
+.prato .foto.vazia .sf{font:italic 400 13px/1 Alegreya,serif;color:var(--ink-2);letter-spacing:.04em}
+.prato.sel .foto::after{content:'✓  Escolhido';position:absolute;left:12px;top:12px;background:var(--ink);color:var(--paper);
+  font:700 14px/1 Alegreya,serif;padding:8px 12px;border-radius:99px;letter-spacing:.02em}
+.prato .corpo{display:block;padding:15px 16px 16px 52px;position:relative}
+.prato .marca-sel{position:absolute;left:17px;top:19px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink-2);background:#fff}
+.prato.sel .marca-sel{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 4px #fff}
+.prato .n{font:700 21px/1.15 Alegreya,serif;display:block}
+.prato .pt{display:block;font:italic 500 16px/1.3 Alegreya,serif;color:#8A6A22;margin-top:2px}
+.prato .pt em{font-style:normal;font-size:13px;letter-spacing:.04em;color:#2F6B3A}
+.prato .d{display:block;font-size:16px;color:var(--ink);margin-top:8px;line-height:1.4}
+.prato .leg{display:block;font:italic 400 13px/1.3 Alegreya,serif;color:var(--ink-2);margin-top:6px}
+.prato .ficha{display:grid;gap:7px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.35;color:var(--ink-2)}
+.prato .ficha b{display:block;font:700 11px/1.4 'Alegreya SC',serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+
+.vinho{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px 14px;transition:border-color .15s,box-shadow .15s}
+.vinho.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.vinho .topo-v{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:start}
+.vinho .garrafa{width:62px;height:auto;display:block;mix-blend-mode:multiply}
+.vinho .cas{font:700 11px/1 'Alegreya SC',serif;letter-spacing:.3em;color:var(--gold)}
+.vinho .nv{font:700 23px/1.1 Alegreya,serif;margin-top:4px}
+.vinho .sv{font:italic 500 15px/1.3 Alegreya,serif;color:var(--ink-2)}
+.vinho .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.vinho .chips span{font-size:13px;background:var(--paper-2);border-radius:99px;padding:3px 9px;color:var(--ink)}
+.vinho .notas{display:grid;gap:7px;margin-top:10px;font-size:14.5px;line-height:1.35;color:var(--ink-2)}
+.vinho .notas b{display:block;text-transform:uppercase;font:700 11px/1.4 'Alegreya SC',serif;letter-spacing:.2em;color:var(--gold)}
+.vinho details{margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.4}
+.vinho summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}
+.vinho summary::-webkit-details-marker{display:none}
+.vinho summary::after{content:' ▾'}
+.vinho details[open] summary::after{content:' ▴'}
+.vinho details p{margin-top:8px}
+.vinho details p b{font:700 11px/1.4 'Alegreya SC',serif;letter-spacing:.2em;color:var(--gold);display:block}
+.passo-taca{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.passo-taca .rot-t{font-size:15px;color:var(--ink-2)}
+.passo-taca .ctl{display:flex;align-items:center;gap:6px}
+.passo-taca button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);font:700 22px/1 Alegreya,serif;cursor:pointer}
+.passo-taca button:disabled{opacity:.25;cursor:default}
+.passo-taca .q{min-width:34px;text-align:center;font:700 22px/1 Alegreya,serif}
+.contador{position:sticky;top:0;z-index:2;background:var(--paper);padding:10px 0;text-align:center;font-weight:600;margin-bottom:6px}
+.contador .tacas{font-size:22px;letter-spacing:.1em}
