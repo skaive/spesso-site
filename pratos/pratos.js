@@ -1,7 +1,8 @@
 /* Catálogo dos pratos para as páginas de escolha dos eventos (confraria, bodas…).
    Textos do cardápio Spesso Cucina (setembro/2026): nome em italiano, descrição,
    Origem, Sabores e Aromas. Fotos oficiais do bucket `cardapio` do Skaive.
-   Prato sem foto de verdade fica sem foto (não usamos ilustração no lugar). */
+   Prato sem foto de verdade fica sem foto (não usamos ilustração no lugar).
+   03/12: carpaccio, sobrecoxa, fettuccine e gnocchi com as fotos que o Renato mandou. */
 window.PRATOS_SPESSO = {
   'bruschette': {
     it:'Tris di Bruschette', pt:'Trio de bruschettas', veg:true,
@@ -16,7 +17,8 @@ window.PRATOS_SPESSO = {
     d:'Finas lâminas de carne bovina servidas com molho da casa, Grana Padano e folhas frescas.',
     origem:'Piemonte',
     sabores:'Delicado e equilibrado, combinando a suavidade da carne com notas salgadas e levemente ácidas.',
-    aromas:'Azeite extravirgem, alcaparras e ervas frescas.'
+    aromas:'Azeite extravirgem, alcaparras e ervas frescas.',
+    foto:'carpaccio-manzo.jpg', pos:'50% 50%'
   },
   'risotto-gamberi': {
     it:'Risotto ai Gamberi con Peperoncino', pt:'Risoto de camarão com pimenta',
@@ -32,7 +34,7 @@ window.PRATOS_SPESSO = {
     origem:'Toscana',
     sabores:'Equilibrado e suculento, com a maciez do filé mignon e o frescor do espinafre.',
     aromas:'Fundo de carne rico, com notas herbais e amanteigadas.',
-    foto:'fettuccine-fiorentina.jpg', pos:'50% 50%'
+    foto:'fettuccine-fiorentina-2.jpg', pos:'50% 55%'
   },
   'sobrecoxa-tartufata': {
     it:'Sobrecoxa Tartufata con Insalata di Pere', pt:'Sobrecoxa trufada com salada de pera',
@@ -40,7 +42,7 @@ window.PRATOS_SPESSO = {
     origem:'Piemonte & Lombardia',
     sabores:'Agridoce marcante: o amargor das folhas com o dulçor da pera e o gorgonzola.',
     aromas:'Frutado e intenso, com notas de nozes tostadas e queijo azul.',
-    foto:'insalata-gorgonzola.jpg', pos:'50% 66%', legenda:'Na foto, a salada de pera que acompanha a sobrecoxa.'
+    foto:'sobrecoxa-tartufata.jpg', pos:'50% 55%'
   },
   'nhoque-fortuna': {
     it:'Gnocchi della Fortuna', pt:'Nhoque della Fortuna',
@@ -48,7 +50,7 @@ window.PRATOS_SPESSO = {
     origem:'Piemonte',
     sabores:'Intenso e reconfortante, combinando a rusticidade da linguiça com a cremosidade do molho.',
     aromas:'Cogumelos selvagens, vinho tinto e especiarias.',
-    foto:'gnocchi-fortuna.jpg', pos:'50% 55%'
+    foto:'gnocchi-fortuna-2.jpg', pos:'50% 62%'
   },
   'tiramisu': {
     it:'Tiramisù Tradizionale', pt:'Tiramisù tradicional',
