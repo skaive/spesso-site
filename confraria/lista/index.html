@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Escolhas da Confraria · Spesso</title>
+<meta name="robots" content="noindex"/>
+<meta name="color-scheme" content="light"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400&family=Alegreya+SC:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--ink:#1C2749;--ink-2:#3B4675;--paper:#FBF7EE;--gold:#B8913A;--line:rgba(28,39,73,.18);--erro:#9B2C2C}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.4 Alegreya,Georgia,serif}
+.pg{max-width:900px;margin:0 auto;padding:24px 16px 40px}
+h1{font:700 24px/1.2 Alegreya,serif}
+.sub{color:var(--ink-2);margin:4px 0 18px}
+h2{font:700 12px/1 'Alegreya SC',serif;letter-spacing:.24em;color:var(--gold);margin:22px 0 10px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card b{font:700 12px/1 'Alegreya SC',serif;letter-spacing:.18em;color:var(--gold);display:block;margin-bottom:8px}
+.card div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.card div span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.tab{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;background:#fff;border:1px solid var(--line);border-radius:12px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font:700 11px/1 'Alegreya SC',serif;letter-spacing:.16em;color:var(--gold)}
+td.obs{color:var(--erro)}
+.erro{color:var(--erro);margin-top:20px}
+button{font:700 15px/1 Alegreya,serif;background:var(--ink);color:var(--paper);border:0;border-radius:10px;padding:11px 16px;cursor:pointer;margin-top:16px}
+</style>
+</head>
+<body>
+<main class="pg" id="app"><p>Carregando…</p></main>
+<script>
+const SB='https://ujxdbktmbowtokrxxylb.supabase.co', K='sb_publishable_esAA71xiJkVOowMYoH0iEg_PPcb6xiP';
+const NOMES={bruschette:'Tris di Bruschette',carpaccio:'Carpaccio di Manzo','risotto-gamberi':'Risotto ai Gamberi',
+  'fettuccine-fiorentina':'Fettuccine alla Fiorentina','sobrecoxa-tartufata':'Sobrecoxa Tartufata',tiramisu:'Tiramisù','panna-cotta':'Panna Cotta'};
+const GRUPOS={entrada:['bruschette','carpaccio'],principal:['risotto-gamberi','fettuccine-fiorentina','sobrecoxa-tartufata'],sobremesa:['tiramisu','panna-cotta']};
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const tel=d=>d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+const hora=s=>new Date(s).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const k=new URLSearchParams(location.search).get('k')||'';
+let dados;
+async function carrega(){
+  const r=await fetch(`${SB}/rest/v1/rpc/ev_escolha_lista`,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},
+    body:JSON.stringify({p_evento:'confraria-vinhos',p_chave:k})});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){document.getElementById('app').innerHTML=`<p class="erro">${j&&j.message==='sem_acesso'?'Link sem a chave certa.':'Não carregou. Tente de novo.'}</p>`;return;}
+  dados=j; mostra();
+}
+function mostra(){
+  const P=dados.pessoas;
+  const card=g=>`<div class="card"><b>${g.toUpperCase()}</b>${GRUPOS[g].map(id=>`<div><span>${NOMES[id]}</span><span>${P.filter(p=>p[g]===id).length}</span></div>`).join('')}</div>`;
+  document.getElementById('app').innerHTML=`
+    <h1>${esc(dados.titulo)}</h1>
+    <p class="sub">Sábado, 12/12/2026 · <b>${P.length}</b> de ${dados.convidadas} convidadas escolheram · conferido ${hora(dados.agora)}</p>
+    <h2>PARA A COZINHA</h2><div class="grade">${['entrada','principal','sobremesa'].map(card).join('')}</div>
+    <h2>QUEM ESCOLHEU</h2>
+    <div class="tab"><table><thead><tr><th>Nome</th><th>Celular</th><th>Aniv.</th><th>Entrada</th><th>Principal</th><th>Sobremesa</th><th>Restrição</th></tr></thead><tbody>
+    ${P.map(p=>`<tr><td>${esc(p.nome)}</td><td>${tel(p.telefone)}</td><td>${p.aniv_dia}/${MESES[p.aniv_mes-1]}</td><td>${NOMES[p.entrada]}</td><td>${NOMES[p.principal]}</td><td>${NOMES[p.sobremesa]}</td><td class="obs">${esc(p.obs||'')}</td></tr>`).join('')||'<tr><td colspan="7">Ninguém escolheu ainda.</td></tr>'}
+    </tbody></table></div>
+    <button id="csv">Baixar planilha (CSV)</button>`;
+  document.getElementById('csv').onclick=()=>{
+    const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+    const linhas=[['Nome','Celular','Aniversario','Entrada','Principal','Sobremesa','Restricao','Atualizado'],
+      ...P.map(p=>[p.nome,tel(p.telefone),`${p.aniv_dia}/${p.aniv_mes}`,NOMES[p.entrada],NOMES[p.principal],NOMES[p.sobremesa],p.obs||'',hora(p.atualizado_em)])];
+    const b=new Blob(['﻿'+linhas.map(l=>l.map(q).join(';')).join('\n')],{type:'text/csv'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='confraria-escolhas.csv';a.click();
+  };
+}
+carrega();
+</script>
+</body>
+</html>
