@@ -109,11 +109,12 @@ button.b{flex:1;font:700 17px/1 Alegreya,serif;border-radius:12px;padding:16px 1
 const SB = 'https://ujxdbktmbowtokrxxylb.supabase.co';
 const K  = 'sb_publishable_esAA71xiJkVOowMYoH0iEg_PPcb6xiP';
 const EVENTO = 'bodas-cristiane';
-const VER = 'bodas-v2 03/12/2026';
+const VER = 'bodas-v3 03/12/2026';
 const FOTOS = '/pratos/';
 const CAT = window.PRATOS_SPESSO;
 const LS = 'bodas_escolha';
 
+const ENTRADAS = ['carpaccio','bruschette'];
 const PRINCIPAIS = ['nhoque-fortuna','fettuccine-fiorentina','risotto-camarao','salada-pera-sobrecoxa'];
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const DIAS_MES = [31,29,31,30,31,30,31,31,30,31,30,31];
@@ -133,7 +134,7 @@ const fmtTel = v => { const d = telLimpo(v);
   return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; };
 const nomeLimpo = s => s.trim().replace(/\s+/g,' ');
 
-let st = {nome:'', tel:'', dia:'', mes:'', principal:'', obs:''};
+let st = {nome:'', tel:'', dia:'', mes:'', entrada:'', principal:'', obs:''};
 let outros = [];           // {para, crianca, dia, mes, principal, obs} já gravados
 let rasc = null;           // outra pessoa sendo escolhida
 let etapa = 'voce', enviada = false;
@@ -150,7 +151,7 @@ async function rpc(nome, args) {
 }
 const falha = e => ERROS[e.message] || 'Não conseguimos enviar agora. Confira a internet e tente de novo.';
 
-const PASSOS = ['voce','principal','confere'];
+const PASSOS = ['voce','entrada','principal','confere'];
 function passos() {
   const i = PASSOS.indexOf(etapa);
   $('#passos').innerHTML = i < 0 ? '' : PASSOS.map((_,k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
@@ -166,20 +167,17 @@ function campoAniv(dia, mes, opcional) {
     </div>
     ${opcional ? '' : '<p class="nota">Só o dia e o mês, para a gente lembrar de você no seu dia.</p>'}</div>`;
 }
-function opcoesPrato(sel) {
-  return `<div class="opcoes" role="radiogroup">${PRINCIPAIS.map(id => cardPrato(id, CAT[id], sel === id, FOTOS)).join('')}</div>`;
+function opcoesPrato(sel, ids = PRINCIPAIS, grupo = 'principal') {
+  return `<div class="opcoes" role="radiogroup" data-g="${grupo}">${ids.map(id => cardPrato(id, CAT[id], sel === id, FOTOS)).join('')}</div>`;
 }
-function ligaOpcoes(onPick) {
-  document.querySelectorAll('.op').forEach(b => b.onclick = () => {
-    document.querySelectorAll('.op').forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', x === b); });
+function ligaOpcoes(onPick, grupo = 'principal') {
+  const g = document.querySelector(`.opcoes[data-g="${grupo}"]`);
+  g.querySelectorAll('.op').forEach(b => b.onclick = () => {
+    g.querySelectorAll('.op').forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', x === b); });
     onPick(b.dataset.id);
   });
 }
-const entrada = id => { const P = CAT[id];
-  return `<div class="ent">${P.foto ? `<img class="ft" src="${FOTOS+P.foto}" alt="" loading="lazy" style="object-position:${P.pos}"/>` : '<span class="ft vazio">S</span>'}
-    <div><b>${P.it}</b><i>${P.pt}</i><span>${P.d}</span></div></div>`; };
 const menuInfo = `<div class="menu">
-  <h4>ENTRADA · UMA PARA O GRUPO</h4>${entrada('carpaccio')}${entrada('bruschette')}
   <h4>SOBREMESA</h4><p>Bolo de chocolate inteiro, servido no momento do parabéns e depois em porções para todos.</p>
   <h4>BEBIDAS</h4><p>À parte, em comanda individual.</p></div>`;
 
@@ -191,14 +189,14 @@ function render() {
     app.innerHTML = `<div class="tela">
       <h2>BENVENUTI</h2>
       <p class="pergunta">Primeiro, conte quem é você</p>
-      <p class="explica">Depois você escolhe o seu prato principal.</p>
+      <p class="explica">Depois você escolhe a entrada e o seu prato principal.</p>
       <label class="campo"><span class="rot">Seu nome</span>
         <input id="nome" autocomplete="name" autocapitalize="words" maxlength="80" value="${esc(st.nome)}" placeholder="Nome e sobrenome"/></label>
       <label class="campo"><span class="rot">Seu celular (WhatsApp)</span>
         <input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(fmtTel(st.tel))}" placeholder="(21) 99999-9999"/></label>
       ${campoAniv(st.dia, st.mes, false)}
       <p class="erro" id="erro"></p>
-      <div class="acoes"><button class="b pri" id="seguir">Escolher meu prato</button></div></div>`;
+      <div class="acoes"><button class="b pri" id="seguir">Escolher o menu</button></div></div>`;
     const sync = () => { st.nome = $('#nome').value; st.tel = telLimpo($('#tel').value); st.dia = $('#dia').value; st.mes = $('#mes').value; guarda(); };
     $('#tel').addEventListener('input', e => { const p = e.target.selectionStart === e.target.value.length; e.target.value = fmtTel(e.target.value); if (p) e.target.setSelectionRange(99,99); sync(); });
     $('#nome').addEventListener('input', sync); $('#dia').addEventListener('change', sync);
@@ -209,8 +207,23 @@ function render() {
         : !/^\d{10,11}$/.test(st.tel) ? 'Escreva o celular com DDD.'
         : !st.dia || !st.mes ? 'Escolha o dia e o mês do seu aniversário.' : '';
       if (erro) { $('#erro').textContent = erro; return; }
-      ir('principal');
+      ir('entrada');
     };
+    return;
+  }
+
+  if (etapa === 'entrada') {
+    app.innerHTML = `<div class="tela">
+      <h2>ENTRADA</h2>
+      <p class="pergunta">Qual entrada você prefere?</p>
+      <p class="explica">A entrada é uma só para o grupo: vai para a mesa a mais escolhida pelos convidados.</p>
+      ${opcoesPrato(st.entrada, ENTRADAS, 'entrada')}
+      <div class="acoes"><button class="b sec" id="volta">Voltar</button>
+        <button class="b pri" id="seguir" ${st.entrada?'':'disabled'}>Continuar</button></div></div>`;
+    ligaOpcoes(id => { st.entrada = id; guarda(); $('#seguir').disabled = false;
+      setTimeout(() => { if (etapa === 'entrada') ir('principal'); }, 450); }, 'entrada');
+    $('#volta').onclick = () => ir('voce');
+    $('#seguir').onclick = () => ir('principal');
     return;
   }
 
@@ -218,14 +231,14 @@ function render() {
     app.innerHTML = `<div class="tela">
       <h2>PRATO PRINCIPAL</h2>
       <p class="pergunta">Qual prato você prefere?</p>
-      <p class="explica">Toque no prato que você quer. A entrada vem para a mesa e a sobremesa é o bolo do parabéns.</p>
+      <p class="explica">Toque no prato que você quer. A sobremesa é o bolo do parabéns.</p>
       ${opcoesPrato(st.principal)}
       <div class="acoes"><button class="b sec" id="volta">Voltar</button>
         <button class="b pri" id="seguir" ${st.principal?'':'disabled'}>Continuar</button></div>
       ${menuInfo}</div>`;
     ligaOpcoes(id => { st.principal = id; guarda(); $('#seguir').disabled = false;
       setTimeout(() => { if (etapa === 'principal') ir('confere'); }, 450); });
-    $('#volta').onclick = () => ir('voce');
+    $('#volta').onclick = () => ir('entrada');
     $('#seguir').onclick = () => ir('confere');
     return;
   }
@@ -237,6 +250,7 @@ function render() {
       <dl class="resumo" style="margin-top:14px">
         <div><dt>VOCÊ</dt><dd>${esc(nomeLimpo(st.nome))} · ${fmtTel(st.tel)}<br/><a href="#" data-ed="voce">alterar</a></dd></div>
         <div><dt>ANIVERSÁRIO</dt><dd>${+st.dia} de ${MESES[st.mes-1]}<br/><a href="#" data-ed="voce">alterar</a></dd></div>
+        <div><dt>ENTRADA</dt><dd>${prato(st.entrada)}<br/><a href="#" data-ed="entrada">alterar</a></dd></div>
         <div><dt>PRATO</dt><dd>${prato(st.principal)}<br/><a href="#" data-ed="principal">alterar</a></dd></div>
       </dl>
       <label class="campo" style="margin-top:18px"><span class="rot">Alguma alergia ou restrição? (opcional)</span>
@@ -250,7 +264,7 @@ function render() {
       const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…'; $('#erro').textContent = '';
       try {
         await rpc('ev_escolha_salvar', {p_evento:EVENTO, p_nome:st.nome, p_telefone:st.tel, p_dia:+st.dia, p_mes:+st.mes,
-          p_principal:st.principal, p_obs:st.obs});
+          p_entrada:st.entrada, p_principal:st.principal, p_obs:st.obs});
         enviada = true; guarda(); ir('pronto');
       } catch (e) { $('#erro').textContent = falha(e); b.disabled = false; b.textContent = 'Confirmar meu prato'; }
     };
@@ -268,7 +282,9 @@ function render() {
       <div class="campo"><span class="rot">É criança?</span>
         <div class="seg"><button data-c="1" class="${r.crianca===true?'sel':''}">Sim</button><button data-c="0" class="${r.crianca===false?'sel':''}">Não</button></div></div>
       ${campoAniv(r.dia, r.mes, true)}
-      <span class="rot" style="margin-top:6px">Prato principal</span>
+      <span class="rot" style="margin-top:6px">Entrada que prefere</span>
+      ${opcoesPrato(r.entrada, ENTRADAS, 'entrada')}
+      <span class="rot" style="margin-top:18px">Prato principal</span>
       ${opcoesPrato(r.principal)}
       <label class="campo" style="margin-top:16px"><span class="rot">Alergia ou restrição (opcional)</span>
         <textarea id="pobs" maxlength="300">${esc(r.obs)}</textarea></label>
@@ -281,6 +297,7 @@ function render() {
     app.querySelectorAll('.seg button').forEach(b => b.onclick = () => { r.crianca = b.dataset.c === '1';
       app.querySelectorAll('.seg button').forEach(x => x.classList.toggle('sel', x === b)); });
     ligaOpcoes(id => { r.principal = id; });
+    ligaOpcoes(id => { r.entrada = id; }, 'entrada');
     $('#volta').onclick = () => { rasc = null; ir('pronto'); };
     $('#salvar').onclick = async () => {
       sync();
@@ -289,6 +306,7 @@ function render() {
         : para.toLowerCase() === nomeLimpo(st.nome).toLowerCase() ? 'Esse é o seu nome; a sua escolha já está feita.'
         : r.crianca === null ? 'Diga se é criança.'
         : (!!r.dia) !== (!!r.mes) ? 'Escolha o dia e o mês, ou deixe os dois em branco.'
+        : !r.entrada ? 'Escolha a entrada.'
         : !r.principal ? 'Escolha o prato.' : '';
       if (erro) { $('#erro').textContent = erro; return; }
       const b = $('#salvar'); b.disabled = true; b.textContent = 'Salvando…';
@@ -296,10 +314,10 @@ function render() {
         if (r.original && r.original !== para)
           await rpc('ev_escolha_remover', {p_evento:EVENTO, p_telefone:st.tel, p_para:r.original});
         await rpc('ev_escolha_salvar', {p_evento:EVENTO, p_nome:st.nome, p_telefone:st.tel,
-          p_dia: r.dia ? +r.dia : null, p_mes: r.mes ? +r.mes : null, p_principal:r.principal,
+          p_dia: r.dia ? +r.dia : null, p_mes: r.mes ? +r.mes : null, p_entrada:r.entrada, p_principal:r.principal,
           p_obs:r.obs, p_para:para, p_crianca:r.crianca});
         outros = outros.filter(o => o.para !== para && o.para !== r.original);
-        outros.push({para, crianca:r.crianca, dia:r.dia, mes:r.mes, principal:r.principal, obs:r.obs});
+        outros.push({para, crianca:r.crianca, dia:r.dia, mes:r.mes, entrada:r.entrada, principal:r.principal, obs:r.obs});
         guarda(); rasc = null; ir('pronto');
       } catch (e) { $('#erro').textContent = falha(e); b.disabled = false; b.textContent = 'Salvar'; }
     };
@@ -313,16 +331,16 @@ function render() {
       <h3>Obrigado, ${esc(primeiro)}!</h3>
       <p>Sua escolha está guardada. Até domingo, 13 de dezembro, às 13h.</p>
       <dl class="resumo" style="margin-top:20px;text-align:left">
-        <div><dt>${esc(primeiro.toUpperCase())}</dt><dd>${prato(st.principal)}<br/><button class="lk" id="mudar">mudar</button></dd></div>
+        <div><dt>${esc(primeiro.toUpperCase())}</dt><dd>${prato(st.entrada)}<br/>${prato(st.principal)}<br/><button class="lk" id="mudar">mudar</button></dd></div>
         ${outros.map((o,i) => `<div><dt>${esc(o.para.toUpperCase())}${o.crianca ? ' · CRIANÇA' : ''}</dt>
-          <dd>${prato(o.principal)}<br/><button class="lk" data-ed="${i}">mudar</button> · <button class="lk" data-rm="${i}">tirar</button></dd></div>`).join('')}
+          <dd>${prato(o.entrada)}<br/>${prato(o.principal)}<br/><button class="lk" data-ed="${i}">mudar</button> · <button class="lk" data-rm="${i}">tirar</button></dd></div>`).join('')}
       </dl>
       <button class="b sec mais" id="mais">+ Escolher para outra pessoa</button>
       <p class="nota" style="text-align:center">Uma criança ou alguém que não tem celular.</p>
       <p class="erro" id="erro"></p>
       ${menuInfo}</div>`;
-    $('#mudar').onclick = () => ir('principal');
-    $('#mais').onclick = () => { rasc = {para:'', crianca:null, dia:'', mes:'', principal:'', obs:'', original:null}; ir('outro'); };
+    $('#mudar').onclick = () => ir('entrada');
+    $('#mais').onclick = () => { rasc = {para:'', crianca:null, dia:'', mes:'', entrada:'', principal:'', obs:'', original:null}; ir('outro'); };
     app.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { const o = outros[+b.dataset.ed]; rasc = {...o, original:o.para}; ir('outro'); });
     app.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
       const o = outros[+b.dataset.rm];
@@ -334,7 +352,7 @@ function render() {
   }
 }
 
-if (enviada && st.principal) etapa = 'pronto';
+if (enviada && st.principal) etapa = st.entrada ? 'pronto' : 'entrada';
 render();
 </script>
 </body>

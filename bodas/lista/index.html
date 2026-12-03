@@ -34,6 +34,7 @@ button{font:700 15px/1 Alegreya,serif;background:var(--ink);color:var(--paper);b
 <script>
 const SB='https://ujxdbktmbowtokrxxylb.supabase.co', K='sb_publishable_esAA71xiJkVOowMYoH0iEg_PPcb6xiP';
 const NOMES={'nhoque-fortuna':'Nhoque della Fortuna','fettuccine-fiorentina':'Fettuccine a Fiorentina','risotto-camarao':'Risoto de Camarão','salada-pera-sobrecoxa':'Salada de Pera com Sobrecoxa'};
+const ENT={carpaccio:'Carpaccio di Manzo',bruschette:'Tris di Bruschette'};
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const tel=d=>d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
@@ -48,6 +49,12 @@ async function carrega(){
   if(!r.ok){document.getElementById('app').innerHTML=`<p class="erro">${j&&j.message==='sem_acesso'?'Link sem a chave certa.':'Não carregou. Tente de novo.'}</p>`;return;}
   mostra(j);
 }
+function entradaCard(P){
+  const n=id=>P.filter(p=>p.entrada===id).length, a=n('carpaccio'), b=n('bruschette'), sem=P.filter(p=>!p.entrada).length;
+  const lider=!P.length?'Ninguém escolheu ainda.':a===b?'Empate até agora.':`Até agora vai para a mesa: <b>${a>b?ENT.carpaccio:ENT.bruschette}</b>.`;
+  return `<div class="card">${Object.keys(ENT).map(id=>`<div><span>${ENT[id]}</span><span>${n(id)}</span></div>`).join('')}
+    <p style="font-size:14px;margin-top:8px">${lider}${sem?` <small>(${sem} escolheram antes de a entrada entrar na página)</small>`:''}</p></div>`;
+}
 function mostra(d){
   const P=[...d.pessoas].sort((a,b)=>quem(a).localeCompare(quem(b),'pt'));
   const cri=P.filter(p=>p.crianca).length;
@@ -56,16 +63,17 @@ function mostra(d){
   document.getElementById('app').innerHTML=`
     <h1>Bodas de Ouro · Cristiane</h1>
     <p class="sub">Domingo, 13/12/2026, 13h · Salão Garda · <b>${P.length}</b> de ${d.convidadas} escolheram (${P.length-cri} adulto${P.length-cri===1?'':'s'}, ${cri} criança${cri===1?'':'s'}) · conferido ${hora(d.agora)}${d.evento_id?` · evento nº ${d.evento_id} da agenda`:''}</p>
+    <h2>ENTRADA · VAI PARA A MESA A MAIS ESCOLHIDA</h2>${entradaCard(P)}
     <h2>PRATO PRINCIPAL · PARA A COZINHA</h2><div class="card">${Object.keys(NOMES).map(linha).join('')}</div>
     <h2>QUEM ESCOLHEU</h2>
-    <div class="tab"><table><thead><tr><th>Quem</th><th>Celular</th><th>Aniv.</th><th>Prato</th><th>Restrição</th></tr></thead><tbody>
-    ${P.map(p=>`<tr><td>${esc(quem(p))}${p.crianca?' <small>· criança</small>':''}${p.para?`<br/><small>por ${esc(p.nome)}</small>`:''}</td><td>${tel(p.telefone)}</td><td>${aniv(p)}</td><td>${NOMES[p.principal]||''}</td><td class="obs">${esc(p.obs||'')}</td></tr>`).join('')||'<tr><td colspan="5">Ninguém escolheu ainda.</td></tr>'}
+    <div class="tab"><table><thead><tr><th>Quem</th><th>Celular</th><th>Aniv.</th><th>Entrada</th><th>Prato</th><th>Restrição</th></tr></thead><tbody>
+    ${P.map(p=>`<tr><td>${esc(quem(p))}${p.crianca?' <small>· criança</small>':''}${p.para?`<br/><small>por ${esc(p.nome)}</small>`:''}</td><td>${tel(p.telefone)}</td><td>${aniv(p)}</td><td>${ENT[p.entrada]||''}</td><td>${NOMES[p.principal]||''}</td><td class="obs">${esc(p.obs||'')}</td></tr>`).join('')||'<tr><td colspan="6">Ninguém escolheu ainda.</td></tr>'}
     </tbody></table></div>
     <button id="csv">Baixar planilha (CSV)</button>`;
   document.getElementById('csv').onclick=()=>{
     const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-    const linhas=[['Quem','Crianca','Escolhido por','Celular','Aniversario','Prato','Restricao','Atualizado'],
-      ...P.map(p=>[quem(p),p.crianca?'sim':'',p.para?p.nome:'',tel(p.telefone),p.aniv_dia?`${p.aniv_dia}/${p.aniv_mes}`:'',NOMES[p.principal],p.obs||'',hora(p.atualizado_em)])];
+    const linhas=[['Quem','Crianca','Escolhido por','Celular','Aniversario','Entrada','Prato','Restricao','Atualizado'],
+      ...P.map(p=>[quem(p),p.crianca?'sim':'',p.para?p.nome:'',tel(p.telefone),p.aniv_dia?`${p.aniv_dia}/${p.aniv_mes}`:'',ENT[p.entrada]||'',NOMES[p.principal],p.obs||'',hora(p.atualizado_em)])];
     const b=new Blob(['﻿'+linhas.map(l=>l.map(q).join(';')).join('\n')],{type:'text/csv'});
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bodas-escolhas.csv';a.click();
   };
