@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Bodas de Ouro · Spesso Cucina</title>
+<meta name="description" content="Bodas de Ouro no Spesso Cucina — domingo, 13 de dezembro, 13h. Escolha o seu prato principal."/>
+<meta property="og:title" content="Bodas de Ouro · Spesso Cucina"/>
+<meta property="og:description" content="Domingo, 13 de dezembro, 13h, no Salão Garda. Escolha o seu prato principal."/>
+<meta property="og:image" content="https://spesso.com.br/cardapioevento/img/fettuccine-fiorentina.jpg"/>
+<meta name="theme-color" content="#F6F0E1"/>
+<meta name="color-scheme" content="light"/>
+<meta name="robots" content="noindex"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💛</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500;1,700&family=Alegreya+SC:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#1C2749; --ink-2:#3B4675; --paper:#FBF7EE; --paper-2:#F3EBD8; --gold:#B8913A;
+  --line:rgba(28,39,73,.18); --erro:#9B2C2C;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.45 Alegreya,Georgia,serif;
+  min-height:100dvh;-webkit-tap-highlight-color:transparent}
+.pg{max-width:520px;margin:0 auto;padding:28px 16px calc(32px + env(safe-area-inset-bottom))}
+.topo{text-align:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.marca{font:700 30px/1 'Alegreya SC',serif;letter-spacing:.14em}
+.sub{font:500 12px/1 'Alegreya SC',serif;letter-spacing:.42em;color:var(--gold);margin:6px 0 12px}
+.titulo{font:italic 700 38px/1.05 Alegreya,serif;color:var(--ink)}
+.orn{color:var(--gold);font-size:14px;letter-spacing:.4em;margin:6px 0 4px}
+.quando{font-size:15px;color:var(--ink-2);margin-top:6px}
+.passos{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+.passos i{width:36px;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.passos i.on{background:var(--ink)}
+h2{font:700 13px/1 'Alegreya SC',serif;letter-spacing:.28em;text-align:center;color:var(--gold);margin-bottom:6px}
+.pergunta{font:700 22px/1.2 Alegreya,serif;text-align:center;margin-bottom:6px}
+.explica{font-size:15px;color:var(--ink-2);text-align:center;margin-bottom:18px}
+label.campo,div.campo{display:block;margin-bottom:16px}
+.rot{display:block;font-size:15px;color:var(--ink-2);margin-bottom:6px}
+input,select,textarea{width:100%;font:500 18px/1.2 Alegreya,serif;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:13px 14px;appearance:none;-webkit-appearance:none}
+textarea{min-height:72px;resize:vertical;font-size:17px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:transparent}
+.dupla{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+select{background:#fff url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%231C2749' stroke-width='1.6'/></svg>") no-repeat right 14px center;padding-right:34px}
+.nota{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.35}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{font:600 17px/1 Alegreya,serif;padding:13px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.seg button.sel{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opcoes{display:grid;gap:12px}
+.op{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:16px 16px 15px 52px;position:relative;cursor:pointer;color:inherit;font:inherit;
+  transition:border-color .15s,box-shadow .15s,transform .1s}
+.op:active{transform:scale(.985)}
+.op::before{content:'';position:absolute;left:17px;top:19px;width:20px;height:20px;border-radius:50%;
+  border:1.5px solid var(--ink-2);background:#fff}
+.op.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.op.sel::before{background:var(--ink);box-shadow:inset 0 0 0 4px #fff}
+.op .n{font:700 19px/1.2 Alegreya,serif;display:block}
+.op .d{font-size:15px;color:var(--ink-2);display:block;margin-top:3px}
+.acoes{display:flex;gap:10px;margin-top:24px}
+button.b{flex:1;font:700 17px/1 Alegreya,serif;border-radius:12px;padding:16px 14px;cursor:pointer;border:1px solid var(--ink)}
+.b.pri{background:var(--ink);color:var(--paper)}
+.b.pri:disabled{opacity:.35;cursor:default}
+.b.sec{background:transparent;color:var(--ink);flex:0 0 auto;padding-inline:18px}
+.erro{color:var(--erro);font-size:15px;margin-top:10px;min-height:1px}
+.resumo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.resumo div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.resumo div:last-child{border-bottom:0}
+.resumo dt{font:500 12px/1.6 'Alegreya SC',serif;letter-spacing:.14em;color:var(--gold);flex:0 1 auto}
+.resumo dd{text-align:right;font-weight:500}
+.resumo dd a,.resumo dd button.lk{color:var(--ink-2);font:400 14px Alegreya,serif;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.menu{margin-top:22px;padding:16px;border-radius:14px;background:var(--paper-2);font-size:15px;text-align:center}
+.menu b{font:700 12px/1 'Alegreya SC',serif;letter-spacing:.24em;color:var(--gold);display:block;margin:12px 0 4px}
+.menu b:first-child{margin-top:0}
+.fim{text-align:center;padding-top:8px}
+.fim .selo{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;margin:0 auto 14px;font-size:30px}
+.fim h3{font:700 24px/1.2 Alegreya,serif;margin-bottom:6px}
+.fim p{color:var(--ink-2)}
+.mais{margin-top:18px;width:100%}
+.rodape{text-align:center;font-size:13px;color:var(--ink-2);margin-top:34px;line-height:1.5}
+.tela{animation:entra .28s ease-out}
+@keyframes entra{from{transform:translateY(8px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.tela{animation:none}.op{transition:none}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="topo">
+    <div class="marca">SPESSO</div>
+    <div class="sub">CUCINA</div>
+    <div class="titulo">Bodas de Ouro</div>
+    <div class="orn">✦ ✦ ✦</div>
+    <div class="quando">Domingo, 13 de dezembro · 13h<br/>Salão Garda · Spesso Cucina</div>
+  </header>
+
+  <div class="passos" id="passos" aria-hidden="true"></div>
+  <section id="app"></section>
+
+  <p class="rodape">Spesso Cucina · Av. Praia de Botafogo, 228 · Botafogo<br/>Dúvidas: (21) 98028-1500</p>
+</main>
+
+<script>
+const SB = 'https://ujxdbktmbowtokrxxylb.supabase.co';
+const K  = 'sb_publishable_esAA71xiJkVOowMYoH0iEg_PPcb6xiP';
+const EVENTO = 'bodas-cristiane';
+const VER = 'bodas-v1 03/12/2026';
+const LS = 'bodas_escolha';
+
+const PRINCIPAIS = [
+  {id:'nhoque-fortuna', n:'Nhoque della Fortuna', d:'Nhoque da casa com linguiça, mix de cogumelos e tomate pelati.'},
+  {id:'fettuccine-fiorentina', n:'Fettuccine a Fiorentina', d:'Fettuccine com filé mignon e espinafre.'},
+  {id:'risotto-camarao', n:'Risoto de Camarão', d:'Arroz arbório com camarões salteados, pimenta dedo-de-moça e toque de vinho branco.'},
+  {id:'salada-pera-sobrecoxa', n:'Salada de Pera com Sobrecoxa de Frango', d:'Sobrecoxa trufada com muçarela, com salada de folhas, pera, gorgonzola e nozes.'}];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIAS_MES = [31,29,31,30,31,30,31,31,30,31,30,31];
+const ERROS = {
+  nome_invalido:'Confira o nome.', telefone_invalido:'Confira o celular, com DDD.',
+  aniversario_invalido:'Confira o dia e o mês do aniversário.',
+  escolha_fechada:'As escolhas já foram encerradas. Fale com a gente pelo (21) 98028-1500.',
+  evento_nao_existe:'Não encontramos o evento. Fale com a gente pelo (21) 98028-1500.'
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const prato = id => (PRINCIPAIS.find(o => o.id === id) || {}).n || '';
+const telLimpo = v => v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);
+const fmtTel = v => { const d = telLimpo(v);
+  if (d.length < 3) return d; if (d.length < 7) return `(${d.slice(0,2)}) ${d.slice(2)}`;
+  return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; };
+const nomeLimpo = s => s.trim().replace(/\s+/g,' ');
+
+let st = {nome:'', tel:'', dia:'', mes:'', principal:'', obs:''};
+let outros = [];           // {para, crianca, dia, mes, principal, obs} já gravados
+let rasc = null;           // outra pessoa sendo escolhida
+let etapa = 'voce', enviada = false;
+try { const g = JSON.parse(localStorage.getItem(LS) || 'null');
+  if (g) { st = {...st, ...g.st}; enviada = !!g.enviada; outros = g.outros || []; } } catch {}
+const guarda = () => { try { localStorage.setItem(LS, JSON.stringify({st, enviada, outros})); } catch {} };
+
+async function rpc(nome, args) {
+  const r = await fetch(`${SB}/rest/v1/rpc/${nome}`, {method:'POST',
+    headers:{apikey:K, Authorization:'Bearer '+K, 'Content-Type':'application/json'}, body:JSON.stringify(args)});
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
+  if (!r.ok) throw new Error((j && j.message) || 'rede');
+  return j;
+}
+const falha = e => ERROS[e.message] || 'Não conseguimos enviar agora. Confira a internet e tente de novo.';
+
+const PASSOS = ['voce','principal','confere'];
+function passos() {
+  const i = PASSOS.indexOf(etapa);
+  $('#passos').innerHTML = i < 0 ? '' : PASSOS.map((_,k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
+}
+function ir(e) { etapa = e; render(); window.scrollTo({top:0, behavior:'smooth'}); }
+
+function campoAniv(dia, mes, opcional) {
+  const dias = mes ? DIAS_MES[mes-1] : 31;
+  return `<div class="campo"><span class="rot">${opcional ? 'Aniversário (opcional)' : 'Seu aniversário'}</span>
+    <div class="dupla">
+      <select id="dia" aria-label="Dia"><option value="">Dia</option>${Array.from({length:dias},(_,k)=>`<option ${+dia===k+1?'selected':''}>${k+1}</option>`).join('')}</select>
+      <select id="mes" aria-label="Mês"><option value="">Mês</option>${MESES.map((m,k)=>`<option value="${k+1}" ${+mes===k+1?'selected':''}>${m}</option>`).join('')}</select>
+    </div>
+    ${opcional ? '' : '<p class="nota">Só o dia e o mês, para a gente lembrar de você no seu dia.</p>'}</div>`;
+}
+function opcoesPrato(sel) {
+  return `<div class="opcoes" role="radiogroup">${PRINCIPAIS.map(o => `
+    <button class="op ${sel===o.id?'sel':''}" role="radio" aria-checked="${sel===o.id}" data-id="${o.id}">
+      <span class="n">${o.n}</span><span class="d">${o.d}</span></button>`).join('')}</div>`;
+}
+function ligaOpcoes(onPick) {
+  document.querySelectorAll('.op').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.op').forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', x === b); });
+    onPick(b.dataset.id);
+  });
+}
+const menuInfo = `<div class="menu">
+  <b>ENTRADA</b>Uma para a mesa: Carpaccio di Manzo ou Tris di Bruschette.
+  <b>SOBREMESA</b>Bolo de chocolate no parabéns, depois servido em porções.
+  <b>BEBIDAS</b>À parte, em comanda individual.</div>`;
+
+function render() {
+  passos();
+  const app = $('#app');
+
+  if (etapa === 'voce') {
+    app.innerHTML = `<div class="tela">
+      <h2>BENVENUTI</h2>
+      <p class="pergunta">Primeiro, conte quem é você</p>
+      <p class="explica">Depois você escolhe o seu prato principal.</p>
+      <label class="campo"><span class="rot">Seu nome</span>
+        <input id="nome" autocomplete="name" autocapitalize="words" maxlength="80" value="${esc(st.nome)}" placeholder="Nome e sobrenome"/></label>
+      <label class="campo"><span class="rot">Seu celular (WhatsApp)</span>
+        <input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(fmtTel(st.tel))}" placeholder="(21) 99999-9999"/></label>
+      ${campoAniv(st.dia, st.mes, false)}
+      <p class="erro" id="erro"></p>
+      <div class="acoes"><button class="b pri" id="seguir">Escolher meu prato</button></div></div>`;
+    const sync = () => { st.nome = $('#nome').value; st.tel = telLimpo($('#tel').value); st.dia = $('#dia').value; st.mes = $('#mes').value; guarda(); };
+    $('#tel').addEventListener('input', e => { const p = e.target.selectionStart === e.target.value.length; e.target.value = fmtTel(e.target.value); if (p) e.target.setSelectionRange(99,99); sync(); });
+    $('#nome').addEventListener('input', sync); $('#dia').addEventListener('change', sync);
+    $('#mes').addEventListener('change', () => { sync(); if (+st.dia > DIAS_MES[st.mes-1]) st.dia = ''; render(); });
+    $('#seguir').onclick = () => {
+      sync();
+      const erro = nomeLimpo(st.nome).length < 2 ? 'Escreva o seu nome.'
+        : !/^\d{10,11}$/.test(st.tel) ? 'Escreva o celular com DDD.'
+        : !st.dia || !st.mes ? 'Escolha o dia e o mês do seu aniversário.' : '';
+      if (erro) { $('#erro').textContent = erro; return; }
+      ir('principal');
+    };
+    return;
+  }
+
+  if (etapa === 'principal') {
+    app.innerHTML = `<div class="tela">
+      <h2>PRATO PRINCIPAL</h2>
+      <p class="pergunta">Qual prato você prefere?</p>
+      <p class="explica">A entrada vem para a mesa e a sobremesa é o bolo do parabéns.</p>
+      ${opcoesPrato(st.principal)}
+      <div class="acoes"><button class="b sec" id="volta">Voltar</button>
+        <button class="b pri" id="seguir" ${st.principal?'':'disabled'}>Continuar</button></div></div>`;
+    ligaOpcoes(id => { st.principal = id; guarda(); $('#seguir').disabled = false;
+      setTimeout(() => { if (etapa === 'principal') ir('confere'); }, 260); });
+    $('#volta').onclick = () => ir('voce');
+    $('#seguir').onclick = () => ir('confere');
+    return;
+  }
+
+  if (etapa === 'confere') {
+    app.innerHTML = `<div class="tela">
+      <h2>QUASE LÁ</h2>
+      <p class="pergunta">Confira</p>
+      <dl class="resumo" style="margin-top:14px">
+        <div><dt>VOCÊ</dt><dd>${esc(nomeLimpo(st.nome))} · ${fmtTel(st.tel)}<br/><a href="#" data-ed="voce">alterar</a></dd></div>
+        <div><dt>ANIVERSÁRIO</dt><dd>${+st.dia} de ${MESES[st.mes-1]}<br/><a href="#" data-ed="voce">alterar</a></dd></div>
+        <div><dt>PRATO</dt><dd>${prato(st.principal)}<br/><a href="#" data-ed="principal">alterar</a></dd></div>
+      </dl>
+      <label class="campo" style="margin-top:18px"><span class="rot">Alguma alergia ou restrição? (opcional)</span>
+        <textarea id="obs" maxlength="300" placeholder="Ex.: alergia a frutos do mar">${esc(st.obs)}</textarea></label>
+      <p class="erro" id="erro"></p>
+      <div class="acoes"><button class="b sec" id="volta">Voltar</button><button class="b pri" id="enviar">Confirmar meu prato</button></div></div>`;
+    app.querySelectorAll('[data-ed]').forEach(a => a.onclick = e => { e.preventDefault(); ir(a.dataset.ed); });
+    $('#obs').addEventListener('input', e => { st.obs = e.target.value; guarda(); });
+    $('#volta').onclick = () => ir('principal');
+    $('#enviar').onclick = async () => {
+      const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…'; $('#erro').textContent = '';
+      try {
+        await rpc('ev_escolha_salvar', {p_evento:EVENTO, p_nome:st.nome, p_telefone:st.tel, p_dia:+st.dia, p_mes:+st.mes,
+          p_principal:st.principal, p_obs:st.obs});
+        enviada = true; guarda(); ir('pronto');
+      } catch (e) { $('#erro').textContent = falha(e); b.disabled = false; b.textContent = 'Confirmar meu prato'; }
+    };
+    return;
+  }
+
+  if (etapa === 'outro') {
+    const r = rasc;
+    app.innerHTML = `<div class="tela">
+      <h2>MAIS UMA PESSOA</h2>
+      <p class="pergunta">Para quem é a escolha?</p>
+      <p class="explica">Para uma criança ou alguém que não tem celular. Fica junto com o seu número.</p>
+      <label class="campo"><span class="rot">Nome</span>
+        <input id="pnome" autocapitalize="words" maxlength="80" value="${esc(r.para)}" placeholder="Nome da pessoa"/></label>
+      <div class="campo"><span class="rot">É criança?</span>
+        <div class="seg"><button data-c="1" class="${r.crianca===true?'sel':''}">Sim</button><button data-c="0" class="${r.crianca===false?'sel':''}">Não</button></div></div>
+      ${campoAniv(r.dia, r.mes, true)}
+      <span class="rot" style="margin-top:6px">Prato principal</span>
+      ${opcoesPrato(r.principal)}
+      <label class="campo" style="margin-top:16px"><span class="rot">Alergia ou restrição (opcional)</span>
+        <textarea id="pobs" maxlength="300">${esc(r.obs)}</textarea></label>
+      <p class="erro" id="erro"></p>
+      <div class="acoes"><button class="b sec" id="volta">Cancelar</button><button class="b pri" id="salvar">Salvar</button></div></div>`;
+    const sync = () => { r.para = $('#pnome').value; r.dia = $('#dia').value; r.mes = $('#mes').value; r.obs = $('#pobs').value; };
+    ['#pnome','#pobs'].forEach(s => $(s).addEventListener('input', sync));
+    $('#dia').addEventListener('change', sync);
+    $('#mes').addEventListener('change', () => { sync(); if (+r.dia > DIAS_MES[r.mes-1]) r.dia = ''; render(); });
+    app.querySelectorAll('.seg button').forEach(b => b.onclick = () => { r.crianca = b.dataset.c === '1';
+      app.querySelectorAll('.seg button').forEach(x => x.classList.toggle('sel', x === b)); });
+    ligaOpcoes(id => { r.principal = id; });
+    $('#volta').onclick = () => { rasc = null; ir('pronto'); };
+    $('#salvar').onclick = async () => {
+      sync();
+      const para = nomeLimpo(r.para);
+      const erro = para.length < 2 ? 'Escreva o nome da pessoa.'
+        : para.toLowerCase() === nomeLimpo(st.nome).toLowerCase() ? 'Esse é o seu nome; a sua escolha já está feita.'
+        : r.crianca === null ? 'Diga se é criança.'
+        : (!!r.dia) !== (!!r.mes) ? 'Escolha o dia e o mês, ou deixe os dois em branco.'
+        : !r.principal ? 'Escolha o prato.' : '';
+      if (erro) { $('#erro').textContent = erro; return; }
+      const b = $('#salvar'); b.disabled = true; b.textContent = 'Salvando…';
+      try {
+        if (r.original && r.original !== para)
+          await rpc('ev_escolha_remover', {p_evento:EVENTO, p_telefone:st.tel, p_para:r.original});
+        await rpc('ev_escolha_salvar', {p_evento:EVENTO, p_nome:st.nome, p_telefone:st.tel,
+          p_dia: r.dia ? +r.dia : null, p_mes: r.mes ? +r.mes : null, p_principal:r.principal,
+          p_obs:r.obs, p_para:para, p_crianca:r.crianca});
+        outros = outros.filter(o => o.para !== para && o.para !== r.original);
+        outros.push({para, crianca:r.crianca, dia:r.dia, mes:r.mes, principal:r.principal, obs:r.obs});
+        guarda(); rasc = null; ir('pronto');
+      } catch (e) { $('#erro').textContent = falha(e); b.disabled = false; b.textContent = 'Salvar'; }
+    };
+    return;
+  }
+
+  if (etapa === 'pronto') {
+    const primeiro = nomeLimpo(st.nome).split(' ')[0];
+    app.innerHTML = `<div class="tela fim">
+      <div class="selo">✓</div>
+      <h3>Obrigado, ${esc(primeiro)}!</h3>
+      <p>Sua escolha está guardada. Até domingo, 13 de dezembro, às 13h.</p>
+      <dl class="resumo" style="margin-top:20px;text-align:left">
+        <div><dt>${esc(primeiro.toUpperCase())}</dt><dd>${prato(st.principal)}<br/><button class="lk" id="mudar">mudar</button></dd></div>
+        ${outros.map((o,i) => `<div><dt>${esc(o.para.toUpperCase())}${o.crianca ? ' · CRIANÇA' : ''}</dt>
+          <dd>${prato(o.principal)}<br/><button class="lk" data-ed="${i}">mudar</button> · <button class="lk" data-rm="${i}">tirar</button></dd></div>`).join('')}
+      </dl>
+      <button class="b sec mais" id="mais">+ Escolher para outra pessoa</button>
+      <p class="nota" style="text-align:center">Uma criança ou alguém que não tem celular.</p>
+      <p class="erro" id="erro"></p>
+      ${menuInfo}</div>`;
+    $('#mudar').onclick = () => ir('principal');
+    $('#mais').onclick = () => { rasc = {para:'', crianca:null, dia:'', mes:'', principal:'', obs:'', original:null}; ir('outro'); };
+    app.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { const o = outros[+b.dataset.ed]; rasc = {...o, original:o.para}; ir('outro'); });
+    app.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+      const o = outros[+b.dataset.rm];
+      if (!confirm(`Tirar a escolha de ${o.para}?`)) return;
+      try { await rpc('ev_escolha_remover', {p_evento:EVENTO, p_telefone:st.tel, p_para:o.para});
+        outros = outros.filter(x => x !== o); guarda(); render(); }
+      catch (e) { $('#erro').textContent = falha(e); }
+    });
+  }
+}
+
+if (enviada && st.principal) etapa = 'pronto';
+render();
+</script>
+</body>
+</html>
