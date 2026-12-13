@@ -114,8 +114,10 @@ h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--text
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script>
 const SB='https://ujxdbktmbowtokrxxylb.supabase.co', K='sb_publishable_esAA71xiJkVOowMYoH0iEg_PPcb6xiP';
-const VER='festa-equipe-v24 13/12/2026';
-const SLUG = new URLSearchParams(location.search).get('e') || 'jardim-eder';
+const VER='festa-equipe-v25 13/12/2026';
+/* 13/12: a equipe tem salvo o link da festa do Éder (spesso.com.br/festa/equipe/, sem ?e=). Sem ?e=, abre o evento
+   do dia: hoje o Samba no Spesso (Renato: "preciso que todo mundo possa usar"). Próximo evento: trocar aqui. */
+const SLUG = new URLSearchParams(location.search).get('e') || 'samba-spesso';
 /* 13/12 Samba no Spesso (sql/720): só bebida, e toda bebida sai no bar do 2º piso. A página do cliente é /samba/. */
 const SAMBA = /samba/.test(SLUG);
 const EVENTO_NOME = SAMBA ? 'Samba no Spesso' : 'Jardim do Éder';
