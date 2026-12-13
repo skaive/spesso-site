@@ -501,8 +501,10 @@ function saidaHtml() {
       <div class="pl">Mesa ${eu.pulseira} · ${pn()}</div>
       <p class="nota">Se pedirem na saída, mostre este QR.</p></div>`;
 }
-/* A conta daqui é só das bebidas pedidas pelo app: a comida o garçom lança direto no Frest, na mesma mesa.
-   Por isso a tela não diz quanto falta da consumação mínima: ela não sabe (P1). Quem soma tudo é o caixa. */
+/* A conta é a da MESA no caixa (sql/721, Renato 13/12): tudo o que está lançado nela, pedido aqui ou ao garçom,
+   lido do Frest pelo robô da loja, com a hora da leitura (P3). O voucher é outra coisa: só o que se pediu aqui,
+   para retirar no bar; o que o garçom lança ele mesmo leva. Sem leitura do caixa, a tela mostra só as bebidas
+   pedidas aqui e diz isso (P1); se a leitura parou, diz desde quando (P8). */
 function desenharConta() {
   const c = D.conta, eu = D.eu, alvo = $('#minha-conta');
   if (!alvo) return;
@@ -510,6 +512,32 @@ function desenharConta() {
     alvo.innerHTML = `<div class="adeus"><p class="it">Arrivederci${comNome()}!</p><p>Foi bom ter você na roda.</p>
       <p class="lema">Mangia bene, ridi Spesso, ama molto!</p>
       <p>Volte para um almoço: Botafogo Praia Shopping ou Edifício Argentina.</p></div>`;
+    return;
+  }
+  const pagar = `<div class="pagar">${eu.pulseira != null ? `Para pagar, vá ao caixa e diga<b>Mesa ${eu.pulseira}</b>` : 'Para pagar, vá ao caixa e diga o seu nome.'}</div>`;
+  const f = c.frest;
+  if (f) {
+    const qtd = q => Number.isInteger(Number(q)) ? String(Number(q)) : String(q).replace('.', ',');
+    const linhas = (f.itens || []).map(i => `<div class="l"><span>${qtd(i.qtd)}<span class="vz">×</span> ${esc(i.nome)}</span><span>${brl(i.total)}</span></div>`).join('');
+    const sub = Number(f.subtotal || 0), serv = Number(f.servico || 0), desc = Number(f.desconto || 0);
+    const pct = sub > 0 ? Math.round(serv / sub * 100) : Number(c.servico_pct || 0);
+    const falta = c.minimo ? Math.max(Number(c.minimo) - sub, 0) : 0;
+    const hora = new Date(f.lido_em).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo'});
+    alvo.innerHTML = `<div class="titulo-bloco" style="padding-top:30px">Minha conta</div>
+      <div class="conta">
+        <p class="nota" style="margin:0 0 8px">Tudo o que está na sua mesa no caixa, pedido aqui ou ao garçom.</p>
+        ${linhas || '<p>Nada lançado na sua mesa ainda.</p>'}
+        <div class="l t" style="font-size:16px;font-weight:600"><span>Consumo</span><span>${brl(sub)}</span></div>
+        ${desc > 0 ? `<div class="l"><span>Desconto</span><span>− ${brl(desc)}</span></div>` : ''}
+        <div class="l"><span>Serviço (${pct}%)</span><span>${brl(serv)}</span></div>
+        <div class="l t"><span>Total da mesa</span><span>${brl(f.total)}</span></div>
+        ${c.minimo ? (falta > 0
+          ? `<p class="nota">A consumação mínima é de <b>${brl(c.minimo)}</b> por pessoa. Faltam <b>${brl(falta)}</b>: se não chegar a isso, o caixa completa a diferença.</p>`
+          : `<p class="nota">Consumação mínima de ${brl(c.minimo)} atingida.</p>`) : ''}
+        <p class="nota">${f.atrasada
+          ? `<b>Não consegui conferir com o caixa desde as ${hora}.</b> O que foi lançado depois pode ainda não aparecer aqui.`
+          : `Conferido com o caixa às ${hora}.`}</p>
+      </div>${pagar}`;
     return;
   }
   const bebidasTotal = Number(c.consumo || 0) + Number(c.servico || 0);
@@ -521,9 +549,8 @@ function desenharConta() {
       <div class="l"><span>Serviço (${String(c.servico_pct).replace('.', ',')}%)</span><span>${brl(c.servico)}</span></div>
       <div class="l t"><span>Total das bebidas</span><span>${brl(bebidasTotal)}</span></div>
       ${c.minimo ? `<p class="nota">A consumação mínima é de <b>${brl(c.minimo)}</b> por pessoa, somando bebida e comida. Se não chegar a isso, o caixa completa a diferença.</p>` : ''}
-      <p class="nota">A comida pedida ao garçom entra na mesma mesa e aparece no caixa.</p>
-    </div>
-    <div class="pagar">${eu.pulseira != null ? `Para pagar, vá ao caixa e diga<b>Mesa ${eu.pulseira}</b>` : 'Para pagar, vá ao caixa e diga o seu nome.'}</div>`;
+      <p class="nota">Ainda não conferi a sua mesa com o caixa: aqui estão só as bebidas pedidas por este link. A comida pedida ao garçom entra na mesma mesa.</p>
+    </div>${pagar}`;
 }
 
 /* ---------------------------------------------------------------- folhas */
