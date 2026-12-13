@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Samba no Spesso</title>
+<meta name="description" content="Samba no Spesso: peça a sua bebida pelo celular e retire no bar."/>
+<meta name="theme-color" content="#0F2A1F"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="robots" content="noindex"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23D97A4C'/></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* Samba no Spesso (13/12/2026): roda de samba de domingo num restaurante italiano.
+   Verde-garrafa, creme quente, terracota e ouro velho; títulos em DM Serif Display, texto em Lato (fontes de peso fixo);
+   a onda do calçadão de Copacabana como fio decorativo. Só bebidas, retirada no Bar do 2º piso. */
+:root{
+  --verde:#0F2A1F; --verde-2:#153626; --verde-3:#1C4431; --linha:rgba(232,214,176,.16); --linha-2:rgba(232,214,176,.32);
+  --creme:#F3E7CF; --creme-2:#D8CBB0; --texto:#F3E7CF; --texto-2:#C9BEA6;
+  --terra:#D97A4C; --terra-2:#E8946A; --ouro:#D8B66E; --tinta:#1B140C;
+  --ok:#9BD9A9; --erro:#FFA285;
+  --sab:env(safe-area-inset-bottom,0px);
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --serif:'DM Serif Display',Georgia,'Times New Roman',serif; --sans:'Lato',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* a onda do calçadão: um traço de creme que ondula, repetido */
+  --onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 16'%3E%3Cpath d='M0 8 C8 1 16 1 24 8 S40 15 48 8' fill='none' stroke='%23F3E7CF' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --onda-tinta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 16'%3E%3Cpath d='M0 8 C8 1 16 1 24 8 S40 15 48 8' fill='none' stroke='%231B140C' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{background:var(--verde);}
+body{font-synthesis:none;font-family:var(--sans);color:var(--texto);background:var(--verde);min-height:100dvh;font-size:17px;line-height:1.42;
+  overscroll-behavior-y:none;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+img{display:block;max-width:100%;}
+.oculto{display:none!important;}
+.vz{font-family:var(--sans);font-weight:500;margin:0 .08em;}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;}
+
+/* ---------- topo ---------- */
+.topo{position:relative;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 12px 18px;display:flex;align-items:flex-end;gap:12px;
+  background:radial-gradient(120% 90% at 100% 0,rgba(217,122,76,.22),transparent 60%),radial-gradient(90% 80% at 0 0,rgba(216,182,110,.12),transparent 60%),var(--verde);}
+.topo .tt{flex:1;min-width:0;}
+.topo .sob{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topo h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(29px,8.6vw,40px);line-height:1.02;letter-spacing:-.01em;color:var(--creme);margin-top:5px;white-space:nowrap;}
+.topo h1 span{color:var(--terra-2);}
+.topo .quando{font-size:14px;color:var(--texto-2);margin-top:5px;line-height:1.3;}
+.topo .dir{flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px;}
+.logo-casa{flex:none;padding:6px 2px;min-height:44px;display:grid;place-items:center;border-radius:10px;opacity:.95;transition:transform .12s var(--ease-out);}
+.logo-casa img{width:68px;height:auto;}
+.logo-casa:active{transform:scale(.96);}
+.mesa-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 11px;border-radius:999px;border:1px solid var(--linha-2);}
+.mesa-chip .q{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--texto-2);}
+.mesa-chip .num{background:var(--creme);color:var(--tinta);font-weight:700;border-radius:999px;min-width:44px;height:30px;padding:0 10px;
+  display:grid;place-items:center;font-size:16px;font-variant-numeric:lining-nums tabular-nums;}
+.onda{height:16px;background:var(--onda) left center/48px 16px repeat-x;opacity:.5;margin:0 0 2px;}
+
+/* ---------- recado do topo: onde pegar ---------- */
+.retirada{margin:14px 16px 0;padding:13px 14px;border-radius:12px;background:var(--verde-2);border:1px solid var(--linha);
+  display:flex;gap:12px;align-items:center;}
+.retirada .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(217,122,76,.16);color:var(--terra-2);}
+.retirada .ic svg{width:22px;height:22px;}
+.retirada p{font-size:15px;line-height:1.35;color:var(--texto-2);}
+.retirada b{color:var(--creme);font-weight:600;}
+.convite{margin:14px 16px 0;padding:14px 16px;border-radius:12px;background:rgba(216,182,110,.1);border:1px solid rgba(216,182,110,.4);}
+.convite b{color:var(--ouro);font-weight:600;} .convite p{margin:4px 0 0;font-size:15px;line-height:1.38;color:var(--texto-2);}
+
+/* ---------- categorias ---------- */
+.sent{height:1px;}
+.cats{position:sticky;top:0;z-index:5;background:var(--verde);border-bottom:1px solid var(--linha);margin-top:14px;}
+.cats.preso{box-shadow:0 8px 20px rgba(0,0,0,.25);}
+.cats .in{display:flex;gap:2px;overflow-x:auto;padding:2px 8px;scrollbar-width:none;}
+.cats .in::-webkit-scrollbar{display:none;}
+.cats a{position:relative;flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;text-decoration:none;color:var(--texto-2);
+  font-size:15.5px;font-weight:500;white-space:nowrap;}
+.cats a::after{content:"";position:absolute;left:12px;right:12px;bottom:9px;height:2px;border-radius:2px;background:var(--terra);transform:scaleX(0);transition:transform .25s var(--ease-out);}
+.cats a.on{color:var(--creme);}
+.cats a.on::after{transform:none;}
+.secao{padding:24px 16px 4px;scroll-margin-top:60px;}
+.secao h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;line-height:1.1;color:var(--creme);}
+.secao h2::after{content:"";display:block;width:72px;height:10px;margin-top:6px;background:var(--onda) left center/30px 10px repeat-x;opacity:.55;}
+.item{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:15px 0;border-bottom:1px solid var(--linha);}
+.item:last-child{border-bottom:0;}
+.item:active{background:rgba(255,255,255,.03);}
+.item .tx{flex:1;min-width:0;}
+.item h3{font-size:18px;font-weight:600;line-height:1.22;color:var(--creme);}
+.item .chamada{font-family:var(--serif);font-style:italic;color:var(--creme-2);font-size:15.5px;margin-top:2px;line-height:1.35;}
+.item .pr{margin-top:6px;font-weight:600;font-size:16.5px;color:var(--ouro);font-variant-numeric:lining-nums;}
+.item .mais{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--linha-2);color:var(--creme);
+  display:grid;place-items:center;font-size:24px;line-height:1;transition:background .15s var(--ease-out);}
+.item:active .mais{background:var(--terra);color:var(--tinta);border-color:var(--terra);}
+
+/* ---------- La casa ---------- */
+.casa{margin:34px 16px 0;padding:26px 18px 8px;text-align:center;border-top:1px solid var(--linha);}
+.casa img{width:150px;margin:0 auto;}
+.casa-lema{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--terra-2);margin:12px 0 10px;line-height:1.25;}
+.casa p{font-size:15px;color:var(--texto-2);line-height:1.45;margin-top:8px;}
+.casa-rot{margin-top:18px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);}
+.casa .casa-un{margin-top:4px;color:var(--creme);}
+.casa-logo-bt{display:block;margin:0 auto;padding:4px;border-radius:10px;}
+.folha .casa{margin:0;border-top:0;padding-top:4px;}
+.folha .casa .casa-kick{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);margin-bottom:12px;}
+
+/* ---------- pedidos ---------- */
+.titulo-bloco{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;line-height:1.1;color:var(--creme);padding:22px 16px 2px;}
+.titulo-bloco::after{content:"";display:block;width:72px;height:10px;margin-top:8px;background:var(--onda) left center/30px 10px repeat-x;opacity:.55;}
+.vazio{padding:12px 16px 0;color:var(--texto-2);}
+.vazio .it{font-size:24px;color:var(--creme);display:block;margin-bottom:4px;}
+.ped{margin:12px 16px 0;background:var(--verde-2);border:1px solid var(--linha);border-radius:12px;padding:13px 14px;
+  display:grid;grid-template-columns:1fr auto;gap:2px 12px;}
+.ped .n{font-weight:600;color:var(--creme);line-height:1.3;}
+.ped .vl{font-weight:500;color:var(--texto-2);font-variant-numeric:lining-nums;white-space:nowrap;}
+.ped .st{font-size:14.5px;color:var(--texto-2);margin-top:2px;}
+.ped .st.vivo{color:var(--terra-2);font-weight:500;}
+.ped .st.ok{color:var(--ok);}
+.ped.feito{opacity:.78;}
+.ped .acoes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.bt{border-radius:999px;padding:10px 18px;min-height:46px;font-weight:600;font-size:15.5px;transition:transform .1s var(--ease-out);}
+.bt.terra{background:var(--terra);color:var(--tinta);}
+.bt.creme{background:var(--creme);color:var(--tinta);}
+.bt.linha{border:1px solid var(--linha-2);color:var(--creme);}
+.bt.so-texto{color:var(--texto-2);}
+.de-novo-bt{text-decoration:underline;text-underline-offset:3px;padding-left:10px;padding-right:10px;}
+.bt:active{transform:scale(.97);}
+.bt:disabled{opacity:.6;}
+
+/* ---------- conta ---------- */
+.conta{margin:10px 16px 0;background:var(--creme);color:var(--tinta);border-radius:12px;padding:16px 16px 14px;}
+.conta .l{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:16px;font-variant-numeric:lining-nums;}
+.conta .l span:first-child{min-width:0;}
+.conta .l.t{border-top:1px solid rgba(27,20,12,.2);margin-top:8px;padding-top:10px;font-size:19px;font-weight:700;}
+.conta .nota{font-size:14.5px;margin-top:10px;color:#4A3B28;line-height:1.4;}
+.conta .de-novo{margin-left:6px;font-size:13.5px;font-weight:600;color:#8A3E1C;text-decoration:underline;min-height:32px;}
+.pagar{margin:12px 16px 0;padding:16px;border-radius:12px;border:1px solid var(--linha-2);text-align:center;color:var(--texto-2);}
+.pagar b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;color:var(--creme);margin-top:2px;}
+.paga{margin:12px 16px 0;background:var(--creme);color:var(--tinta);border-radius:12px;padding:18px 16px;text-align:center;}
+.paga .it{font-size:34px;color:#8A3E1C;}
+.paga h3{font-size:18px;font-weight:700;margin-top:4px;}
+.paga .qr{background:#fff;border-radius:8px;padding:12px;width:min(68vw,250px);margin:12px auto 8px;}
+.paga .qr svg{width:100%;height:auto;display:block;}
+.paga .pl{font-size:20px;font-weight:700;}
+.paga .nota,.adeus .nota{font-size:14.5px;color:#4A3B28;margin-top:6px;}
+.adeus{margin:16px 16px 0;background:var(--verde-2);border:1px solid var(--linha);border-radius:12px;padding:18px 16px;text-align:center;}
+.adeus .it{font-size:30px;color:var(--creme);}
+.adeus p{color:var(--texto-2);margin-top:6px;font-size:15.5px;}
+.adeus .lema{font-family:var(--serif);font-style:italic;color:var(--terra-2);font-size:20px;margin-top:10px;}
+
+/* ---------- aniversário ---------- */
+.aniv{margin:14px 16px 0;padding:14px;border-radius:12px;border:1px dashed var(--linha-2);background:rgba(216,182,110,.05);}
+.aniv-pedidos .aniv{margin:18px 0 0;}
+.aniv-pedidos{margin:0 16px;}
+.aniv .rot{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);margin:0 0 6px;}
+.aniv .d{color:var(--texto-2);font-size:15px;line-height:1.38;margin:0 0 10px;}
+.aniv .sel{display:flex;gap:8px;}
+.aniv select{flex:1;font:inherit;font-size:16px;padding:10px;min-height:46px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--creme);border:1px solid var(--linha-2);}
+.aniv select option{color:#111;}
+.aniv-bts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.aniv-bts .bt{min-height:48px;font-size:16px;}
+.aniv-recusa-mini{display:block;margin:8px auto 0;min-height:44px;padding:0 12px;font-size:15px;color:var(--texto-2);text-decoration:underline;}
+
+/* ---------- seguir ---------- */
+.seguir-card{display:flex;align-items:center;gap:12px;margin:18px 16px 4px;padding:14px;border-radius:12px;text-decoration:none;
+  color:var(--creme);border:1px solid var(--linha);}
+.seguir-card .ig{flex:none;width:24px;height:24px;color:var(--ouro);}
+.seguir-card .tx{flex:1;font-size:14.5px;color:var(--texto-2);line-height:1.3;}
+.seguir-card .tx b{display:block;color:var(--creme);font-size:16px;font-weight:600;margin-bottom:2px;}
+.seguir-card .bt-s{flex:none;border:1px solid var(--ouro);color:var(--ouro);font-weight:600;border-radius:999px;padding:8px 14px;font-size:14.5px;min-height:40px;display:grid;place-items:center;}
+
+/* ---------- barra de baixo ---------- */
+.espaco{height:calc(96px + var(--sab));}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,30,21,.97);border-top:1px solid var(--linha);
+  padding:6px 12px calc(6px + var(--sab));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:520px;margin:0 auto;}
+.nav button{position:relative;min-height:54px;border-radius:12px;font-size:16px;font-weight:600;color:var(--texto-2);}
+.nav button.on{color:var(--creme);background:rgba(243,231,207,.06);}
+.nav button::after{content:"";position:absolute;left:36%;right:36%;bottom:7px;height:2px;border-radius:2px;background:var(--terra);transform:scaleX(0);transition:transform .25s var(--ease-out);}
+.nav button.on::after{transform:none;}
+.nav .cont{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--terra);color:var(--tinta);font-size:13px;font-weight:700;vertical-align:1px;}
+
+/* ---------- folha (gaveta de baixo) ---------- */
+.veu{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);opacity:0;transition:opacity .2s var(--ease-out);}
+.veu.on{opacity:1;}
+.folha{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--verde-2);border-top:1px solid var(--linha-2);border-radius:20px 20px 0 0;
+  padding:10px 18px calc(18px + var(--sab));max-height:92dvh;overflow:auto;transform:translateY(105%);transition:transform .3s var(--ease-out);}
+.folha.on{transform:none;}
+.folha .pega{width:40px;height:4px;border-radius:9px;background:var(--linha-2);margin:0 auto 14px;}
+.folha h3{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--creme);line-height:1.12;}
+.folha .chamada{font-family:var(--serif);font-style:italic;color:var(--creme-2);margin-top:4px;font-size:17px;}
+.folha p.d{color:var(--texto-2);font-size:15.5px;margin-top:6px;}
+.folha .rot{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);margin:18px 0 8px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{min-height:46px;border:1px solid var(--linha-2);border-radius:999px;padding:9px 16px;font-size:16px;color:var(--creme);}
+.chip.on{background:var(--creme);color:var(--tinta);border-color:var(--creme);font-weight:600;}
+.qtd{display:flex;align-items:center;gap:18px;}
+.qtd button{width:52px;height:52px;border-radius:50%;border:1px solid var(--linha-2);font-size:26px;color:var(--creme);}
+.qtd button:active{background:rgba(243,231,207,.08);}
+.qtd span{font-size:26px;font-weight:700;min-width:28px;text-align:center;font-variant-numeric:lining-nums;}
+.pedir{width:100%;margin-top:22px;background:var(--terra);color:var(--tinta);border-radius:999px;padding:16px 22px;min-height:58px;font-size:18.5px;font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;font-variant-numeric:lining-nums;transition:transform .1s var(--ease-out);}
+.pedir span:first-child{text-align:left;}
+.pedir:active{transform:scale(.98);}
+.pedir:disabled{opacity:.55;}
+.aviso{margin-top:12px;font-size:15px;border-radius:10px;padding:10px 12px;background:rgba(255,162,133,.12);color:var(--erro);}
+.volta-linha{display:flex;align-items:center;gap:12px;}
+.volta-linha span{color:var(--texto-2);font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.voltar{flex:none;border:1px solid var(--linha-2);color:var(--creme);border-radius:999px;padding:9px 18px;min-height:44px;font-size:16px;font-weight:600;}
+.confere{margin-top:14px;padding:14px;border-radius:12px;background:rgba(243,231,207,.05);border:1px solid var(--linha);}
+.confere .lin{display:flex;justify-content:space-between;gap:12px;font-size:17px;color:var(--creme);}
+.confere .lin + .lin{margin-top:6px;}
+.confere .lin span:last-child{flex:none;white-space:nowrap;}
+.confere .onde{display:flex;gap:10px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--linha);color:var(--texto-2);font-size:15.5px;line-height:1.35;}
+.confere .onde b{color:var(--creme);font-weight:600;}
+.confere .onde svg{flex:none;width:22px;height:22px;color:var(--terra-2);}
+
+/* ---------- voucher: o bilhete ---------- */
+.voucher{text-align:center;}
+.vou-ok{font-family:var(--serif);font-style:italic;font-weight:400;font-size:40px;color:var(--creme);line-height:1.1;}
+.vou-sub{color:var(--texto-2);font-size:15.5px;margin:4px 0 14px;}
+.bilhete{position:relative;max-width:340px;margin:0 auto;background:var(--creme);color:var(--tinta);border-radius:12px;padding:16px 18px 14px;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);overflow:hidden;}
+.bilhete::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--terra);}
+.b-casa{font-size:11.5px;font-weight:600;letter-spacing:.24em;padding-left:.24em;color:#6B4A2E;margin-top:6px;}
+.b-onda{height:10px;width:120px;margin:6px auto 0;background:var(--onda-tinta) center/30px 10px repeat-x;opacity:.35;}
+.b-nome{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;line-height:1.15;color:#8A3E1C;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 .15em;}
+.b-mesa{font-size:13px;font-weight:600;letter-spacing:.2em;padding-left:.2em;color:#4A3B28;margin-top:2px;font-variant-numeric:lining-nums;}
+.b-item{font-weight:700;font-size:21px;line-height:1.22;margin-top:10px;}
+.bilhete .qr{background:#fff;width:min(60vw,220px);padding:10px;margin:12px auto 6px;border-radius:6px;box-shadow:0 0 0 1px rgba(27,20,12,.15);}
+.bilhete .qr svg{width:100%;height:auto;display:block;}
+.b-cod{font-weight:700;font-size:23px;letter-spacing:.28em;padding-left:.28em;font-variant-numeric:lining-nums tabular-nums;}
+.bilhete .corte{position:relative;margin:14px -18px 10px;border-top:1.5px dashed rgba(27,20,12,.3);}
+.bilhete .corte::before,.bilhete .corte::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--verde-2);}
+.bilhete .corte::before{left:-11px;} .bilhete .corte::after{right:-11px;}
+.b-onde{font-size:15px;font-weight:600;line-height:1.35;color:#1F4A33;}
+.carimbo{display:inline-block;margin:16px 0 8px;padding:8px 20px;border:2px solid #1F5A3A;color:#1F5A3A;border-radius:6px;
+  font-weight:700;font-size:15px;letter-spacing:.2em;transform:rotate(-6deg);}
+.bilhete.entregue .b-item,.bilhete.entregue .b-cod{opacity:.5;}
+
+/* ---------- estados ---------- */
+.rede{position:fixed;top:0;left:0;right:0;z-index:50;background:#B4472A;color:#fff;text-align:center;font-size:14.5px;
+  padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top,0px));}
+.carregando{padding:30vh 20px;text-align:center;color:var(--texto-2);}
+.carregando img{width:150px;margin:0 auto 18px;opacity:.9;}
+.erro-tela{padding:26vh 26px 0;text-align:center;}
+.erro-tela h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;color:var(--creme);margin-bottom:10px;}
+.erro-tela p{color:var(--texto-2);}
+.ver{font-size:11px;color:transparent;user-select:none;text-align:center;padding:24px 0 8px;}
+.sobe{animation:sobe .3s var(--ease-out) .06s both;}
+@keyframes sobe{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important;}
+}
+@media (min-width:600px){
+  .topo,.retirada,.convite,.cats .in,.secao,.casa,.titulo-bloco,.vazio,.ped,.conta,.pagar,.paga,.adeus,.aniv-pedidos,.aniv,.seguir-card{max-width:560px;margin-left:auto;margin-right:auto;}
+  .folha{max-width:560px;margin:0 auto;}
+}
+</style>
+</head>
+<body>
+<div id="rede" class="rede oculto">Sem internet agora. Assim que voltar, a página se atualiza.</div>
+<div id="app"><div class="carregando"><img src="spesso.png" alt="Spesso · Cucina italiana" width="150"/>Abrindo o seu cardápio…</div></div>
+
+<div id="veu" class="veu oculto"></div>
+<div id="folha" class="folha oculto" role="dialog" aria-modal="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const SB = 'https://ujxdbktmbowtokrxxylb.supabase.co';
+const K  = 'sb_publishable_esAA71xiJkVOowMYoH0iEg_PPcb6xiP';
+const VER = 'samba-v1 13/12/2026';
+const SLUG = new URLSearchParams(location.search).get('e') || 'samba-spesso';
+const EQUIPE = 'https://spesso.com.br/festa/equipe/#';
+const BAR = 'Bar do 2º piso';                       // Renato 13/12: toda bebida sai no bar de cima
+const INSTA = 'https://www.instagram.com/spesso.rio/';
+const IG = '<svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>';
+const TACA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z"/><path d="M12 14v6M8.5 21h7"/></svg>';
+
+const $ = s => document.querySelector(s);
+const brl = v => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-');
+const guarda = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+const le = k => { try { return localStorage.getItem(k); } catch { return null; } };
+
+async function rpc(nome, args) {
+  const r = await fetch(`${SB}/rest/v1/rpc/${nome}`, {
+    method:'POST', headers:{apikey:K, Authorization:'Bearer '+K, 'Content-Type':'application/json'},
+    body: JSON.stringify(args)});
+  const t = await r.text();
+  let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
+  if (!r.ok) { const e = new Error((j && j.message) || 'erro'); e.codigo = j && j.message; throw e; }
+  return j;
+}
+
+/* token: vem no link (?t=) e fica guardado para reabrir sem o link (chave própria do samba) */
+let token = new URLSearchParams(location.search).get('t');
+if (token) guarda('samba_token', token); else token = le('samba_token');
+if (token && location.search) history.replaceState(null, '', location.pathname + (SLUG !== 'samba-spesso' ? '?e=' + encodeURIComponent(SLUG) : ''));
+
+let D = null;            // último ev_cliente
+let aba = 'cardapio';    // cardapio | pedidos
+let obsCats = null;
+
+async function carregar() {
+  if (!token) return carregarVitrine();
+  try {
+    D = await rpc('ev_cliente', {p_token: token});
+    $('#rede').classList.add('oculto');
+    desenhar();
+  } catch (e) {
+    if (e.codigo === 'link_invalido') { guarda('samba_token', null); token = null; return carregarVitrine(); }
+    $('#rede').classList.remove('oculto');
+    if (!D) telaErro('Sem conexão', 'Confira a internet do celular e toque para tentar de novo.', true);
+  }
+}
+/* sem o link pessoal: o cardápio aparece para olhar; pedir só com o link */
+async function carregarVitrine() {
+  try {
+    const r = await rpc('ev_cardapio_publico', {p_slug: SLUG});
+    D = {vitrine: true, evento: r.evento, cardapio: r.cardapio, eu: null, conta: null};
+    $('#rede').classList.add('oculto');
+    desenhar();
+  } catch (e) {
+    telaErro('Sem conexão', 'Confira a internet do celular e toque para tentar de novo.', true);
+  }
+}
+/* só pede quem abriu o próprio link (cada link é uma mesa); sem link, o garçom lança */
+const podePedir = () => !!(D && !D.vitrine && D.eu.pulseira != null && !D.eu.liberada);
+const bebidas = () => (D.cardapio || []).filter(m => m.tipo === 'bebida');
+function conviteHtml() {
+  if (D.vitrine) return `<div class="convite"><b>Para pedir, use o seu link</b>
+      <p>Na entrada, aponte a câmera para o QR e mande a mensagem: a gente abre a sua mesa no WhatsApp e te manda o link. Sem celular? Peça a um garçom.</p></div>`;
+  if (D.eu.pulseira == null) return `<div class="convite"><b>Falta ligar a sua pulseira</b>
+      <p>Fale com alguém da equipe para ligar a sua pulseira a este link.</p></div>`;
+  return '';
+}
+function retiradaHtml() {
+  if (D.vitrine || !podePedir()) return '';
+  return `<div class="retirada"><span class="ic">${TACA}</span>
+    <p>Escolha a bebida e confirme. Depois, retire no <b>${BAR}</b> mostrando o voucher.</p></div>`;
+}
+/* Instagram: um cartão discreto no fim de Pedidos, até ela tocar em Seguir */
+const seguiu = () => le('samba_seguiu') === '1';
+function seguirHtml() {
+  if (seguiu() || D.vitrine) return '';
+  return `<a class="seguir-card" href="${INSTA}" target="_blank" rel="noopener" data-seguir>${IG}
+    <span class="tx"><b>Siga o Spesso</b>Os eventos da casa e a cozinha do dia a dia.</span><span class="bt-s">Seguir</span></a>`;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-seguir]'); if (!a) return;
+  guarda('samba_seguiu', '1');
+  setTimeout(() => document.querySelectorAll('.seguir-card').forEach(c => c.remove()), 800);
+});
+function telaErro(t, d, tentar) {
+  $('#app').innerHTML = `<div class="erro-tela"><h2>${esc(t)}</h2><p>${esc(d)}</p>
+    ${tentar ? '<p style="margin-top:18px"><button class="bt terra" onclick="carregar()">Tentar de novo</button></p>' : ''}</div>`;
+}
+
+/* ---------------------------------------------------------------- desenho */
+function desenhar() {
+  const eu = D.eu, conta = D.conta;
+  const primeiroNome = eu ? (eu.nome || '').split(' ')[0] : '';
+  if (D.vitrine) aba = 'cardapio';
+  const ativos = conta ? conta.itens.filter(i => !i.entregue).length : 0;
+  $('#app').innerHTML = `
+    <header class="topo">
+      <div class="tt">
+        <div class="sob">${primeiroNome && !D.vitrine ? esc(primeiroNome) + ' no samba' : 'Spesso · 13·12·26'}</div>
+        <h1>Samba <span>no</span> Spesso</h1>
+        <div class="quando">Domingo · 16h às 21h · Salão de Eventos</div>
+      </div>
+      <div class="dir"><button class="logo-casa" id="logo-casa" aria-label="Conheça o Spesso"><img src="spesso.png" alt="Spesso" width="68"/></button>
+        ${eu && eu.pulseira != null ? `<div class="mesa-chip"><span class="q">MESA</span><span class="num">${eu.pulseira}</span></div>` : ''}</div>
+    </header>
+    <div class="onda" aria-hidden="true"></div>
+    ${conviteHtml()}
+    <main id="corpo"></main>
+    <div class="espaco"></div>
+    <div class="ver">skv-versao ${VER}</div>
+    ${D.vitrine ? '' : `<nav class="barra"><div class="nav">
+        <button data-aba="cardapio">Cardápio</button>
+        <button data-aba="pedidos">Pedidos e conta${ativos ? `<span class="cont">${ativos}</span>` : ''}</button>
+      </div></nav>`}`;
+  document.querySelectorAll('.nav button').forEach(b => {
+    b.classList.toggle('on', b.dataset.aba === aba);
+    b.onclick = () => { aba = b.dataset.aba; anivFeito = ''; desenhar(); window.scrollTo({top: 0, behavior: 'smooth'}); };
+  });
+  $('#logo-casa').onclick = abrirCasa;
+  ({cardapio: desenharCardapio, pedidos: desenharPedidos})[aba]();
+}
+
+function desenharCardapio() {
+  const itens = bebidas();
+  const cats = [...new Set(itens.map(m => m.categoria))];
+  $('#corpo').innerHTML = `
+    ${retiradaHtml()}
+    ${D.vitrine ? '' : anivTopoHtml()}
+    <div class="sent" aria-hidden="true"></div>
+    <nav class="cats"><div class="in">${cats.map(c => `<a href="#c-${slug(c)}">${esc(c)}</a>`).join('')}</div></nav>
+    ${itens.length ? '' : '<p class="vazio">O cardápio ainda não abriu. Tente de novo daqui a pouco.</p>'}
+    ${cats.map(c => `<section class="secao" id="c-${slug(c)}"><h2>${esc(c)}</h2>
+      ${itens.filter(m => m.categoria === c).map(itemHtml).join('')}</section>`).join('')}
+    ${casaHtml(false)}`;
+  document.querySelectorAll('.item').forEach(b => b.onclick = () => abrirItem(+b.dataset.id));
+  if (obsCats) obsCats.disconnect();
+  if (window.IntersectionObserver && $('.sent')) {
+    obsCats = new IntersectionObserver(es => { const e = es[es.length - 1], c = $('.cats');
+      if (c) c.classList.toggle('preso', !e.isIntersecting && e.boundingClientRect.top < 0); });
+    obsCats.observe($('.sent'));
+  }
+  ligarCasa();
+  marcarCats();
+  ligarAniv();
+}
+function itemHtml(m) {
+  const precos = m.opcoes.map(o => o.preco);
+  const min = Math.min(...precos), max = Math.max(...precos);
+  return `<button class="item" data-id="${m.id}">
+    <div class="tx"><h3>${esc(m.nome)}</h3>
+      ${m.chamada ? `<div class="chamada">${esc(m.chamada)}</div>` : ''}
+      <div class="pr">${min === max ? brl(min) : 'a partir de ' + brl(min)}</div></div>
+    <span class="mais" aria-hidden="true">+</span></button>`;
+}
+function marcarCats() {
+  const links = [...document.querySelectorAll('.cats a')];
+  if (!links.length || !window.IntersectionObserver) return;
+  const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach(e => {
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      a.classList.toggle('on', on);
+      if (on) a.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+    });
+  }), {rootMargin:'-70px 0px -65% 0px'});
+  document.querySelectorAll('.secao').forEach(s => io.observe(s));
+}
+
+/* ---------- status do pedido: toda bebida sai no Bar do 2º piso ---------- */
+const STATUS = p => {
+  if (p.entregue) return [p.entregue_por === 'cliente' ? 'Você confirmou que pegou' : 'Entregue', 'ok'];
+  return [`Retire no ${BAR} com o voucher`, 'vivo'];
+};
+
+/* ---------- La casa: o Spesso assina embaixo (textos do spesso.com.br) ---------- */
+function casaHtml(folha) {
+  return `<section class="casa">
+    ${folha ? '<div class="casa-kick">La nostra storia</div><img src="spesso.png" alt="Spesso · Cucina italiana" width="150"/>'
+            : '<button class="casa-logo-bt" data-casa aria-label="Conheça o Spesso"><img src="spesso.png" alt="Spesso · Cucina italiana" width="150" loading="lazy"/></button>'}
+    <p class="casa-lema">Mangia bene, ridi Spesso, ama molto!</p>
+    <p>Do Vêneto, na província de Padova, vêm nossas raízes. Uma terra onde a mesa une gerações e o sabor guarda memórias.</p>
+    ${folha ? `<p>Massas feitas à mão, pizza de massa madre com farinha italiana e o pão em fermentação longa: o tempo como ingrediente essencial.</p>
+      <p>Acreditamos que o prazer da vida está em saborear o momento, rir com frequência e celebrar a felicidade.</p>` : ''}
+    <div class="casa-rot">Volte para um almoço</div>
+    <p class="casa-un">Botafogo Praia Shopping · Edifício Argentina</p>
+    ${folha ? '<button class="bt linha" id="casa-ok" style="width:100%;margin-top:20px">Voltar para o samba</button>' : ''}
+  </section>`;
+}
+function ligarCasa() { document.querySelectorAll('[data-casa]').forEach(b => b.onclick = abrirCasa); }
+function abrirCasa() { abrirFolha(casaHtml(true)); $('#casa-ok').onclick = fecharFolha; }
+const pn = () => esc(((D && D.eu && D.eu.nome) || '').split(' ')[0]);
+const comNome = () => pn() ? ', ' + pn() : '';
+
+/* ---------------------------------------------------------------- pedidos e conta */
+function desenharPedidos() {
+  const its = [...D.conta.itens].reverse();
+  $('#corpo').innerHTML = `${D.eu.liberada ? saidaHtml() : ''}<div class="titulo-bloco">Meus pedidos</div>
+    ${its.length ? '' : `<p class="vazio"><span class="it">Nenhum pedido ainda.</span>Toque em Cardápio e escolha a primeira bebida.</p>`}
+    ${its.map(p => { const [t, c] = STATUS(p); return `<div class="ped ${p.entregue ? 'feito' : ''}">
+      <div><div class="n">${p.qtd}<span class="vz">×</span> ${esc(p.nome)}</div><div class="st ${c}">${esc(t)}</div></div>
+      <div class="vl">${brl(p.qtd * p.preco)}</div>
+      <div class="acoes">
+        ${p.entregue ? '' : `<button class="bt terra" data-v="${p.voucher}">Ver voucher</button>
+          <button class="bt creme" data-recebi="${p.voucher}">Peguei</button>`}
+        ${podePedir() ? `<button class="bt so-texto de-novo-bt" data-de-novo="${p.id}">Pedir de novo</button>` : ''}
+      </div></div>`; }).join('')}
+    <div id="minha-conta"></div>
+    ${seguirHtml()}
+    ${D.eu.liberada ? '' : `<div class="aniv-pedidos">${anivHtml()}</div>`}`;
+  desenharConta();
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => abrirVoucher(D.conta.itens.find(x => x.voucher === b.dataset.v)));
+  document.querySelectorAll('[data-recebi]').forEach(b => b.onclick = () => confirmarRecebi(D.conta.itens.find(x => x.voucher === b.dataset.recebi)));
+  ligarPedirDeNovo();
+  ligarAniv();
+}
+function ligarPedirDeNovo() {
+  document.querySelectorAll('[data-de-novo]').forEach(b => b.onclick = () => {
+    const p = D.conta.itens.find(x => String(x.id) === b.dataset.deNovo);
+    const m = bebidas().filter(m => p.nome.startsWith(m.nome)).sort((a, z) => z.nome.length - a.nome.length)[0];
+    if (!m) return;
+    const partes = p.nome.slice(m.nome.length).split(' · ').filter(Boolean);
+    const op = m.opcoes.find(o => o.rotulo && partes.includes(o.rotulo)) || m.opcoes[0];
+    const resp = (m.perguntas || []).map(pg => partes.find(x => pg.op.includes(x)) || null);
+    abrirItem(m.id, op.cod, p.qtd, resp);
+  });
+}
+/* conta paga: QR de saída (a porta lê na tela da equipe) */
+function saidaHtml() {
+  const eu = D.eu;
+  return `<div class="paga"><div class="it">Grazie mille!</div><h3>Conta paga · saída liberada</h3>
+      ${eu.conta_codigo ? `<div class="qr">${qrSvg(EQUIPE + 'C-' + eu.conta_codigo)}</div>` : ''}
+      <div class="pl">Mesa ${eu.pulseira} · ${pn()}</div>
+      <p class="nota">Se pedirem na saída, mostre este QR.</p></div>`;
+}
+/* A conta daqui é só das bebidas pedidas pelo app: a comida o garçom lança direto no Frest, na mesma mesa.
+   Por isso a tela não diz quanto falta da consumação mínima: ela não sabe (P1). Quem soma tudo é o caixa. */
+function desenharConta() {
+  const c = D.conta, eu = D.eu, alvo = $('#minha-conta');
+  if (!alvo) return;
+  if (eu.liberada) {
+    alvo.innerHTML = `<div class="adeus"><p class="it">Arrivederci${comNome()}!</p><p>Foi bom ter você na roda.</p>
+      <p class="lema">Mangia bene, ridi Spesso, ama molto!</p>
+      <p>Volte para um almoço: Botafogo Praia Shopping ou Edifício Argentina.</p></div>`;
+    return;
+  }
+  const bebidasTotal = Number(c.consumo || 0) + Number(c.servico || 0);
+  const linhas = c.itens.map(p => `<div class="l"><span>${p.qtd}<span class="vz">×</span> ${esc(p.nome)}</span><span>${brl(p.qtd * p.preco)}</span></div>`).join('');
+  alvo.innerHTML = `<div class="titulo-bloco" style="padding-top:30px">Minha conta</div>
+    <div class="conta">
+      ${linhas || '<p>Nenhuma bebida pedida ainda.</p>'}
+      <div class="l t" style="font-size:16px;font-weight:600"><span>Bebidas pedidas aqui</span><span>${brl(c.consumo)}</span></div>
+      <div class="l"><span>Serviço (${String(c.servico_pct).replace('.', ',')}%)</span><span>${brl(c.servico)}</span></div>
+      <div class="l t"><span>Total das bebidas</span><span>${brl(bebidasTotal)}</span></div>
+      ${c.minimo ? `<p class="nota">A consumação mínima é de <b>${brl(c.minimo)}</b> por pessoa, somando bebida e comida. Se não chegar a isso, o caixa completa a diferença.</p>` : ''}
+      <p class="nota">A comida pedida ao garçom entra na mesma mesa e aparece no caixa.</p>
+    </div>
+    <div class="pagar">${eu.pulseira != null ? `Para pagar, vá ao caixa e diga<b>Mesa ${eu.pulseira}</b>` : 'Para pagar, vá ao caixa e diga o seu nome.'}</div>`;
+}
+
+/* ---------------------------------------------------------------- folhas */
+let timerFolha = 0;
+function abrirFolha(html) {
+  clearTimeout(timerFolha);
+  const f = $('#folha'), v = $('#veu');
+  f.innerHTML = '<div class="pega"></div>' + html;
+  f.classList.remove('oculto'); v.classList.remove('oculto');
+  f.scrollTop = 0;
+  requestAnimationFrame(() => { f.classList.add('on'); v.classList.add('on'); });
+  v.onclick = fecharFolha;
+}
+function fecharFolha() {
+  const f = $('#folha'), v = $('#veu');
+  f.classList.remove('on'); v.classList.remove('on');
+  clearTimeout(timerFolha);
+  timerFolha = setTimeout(() => { f.classList.add('oculto'); v.classList.add('oculto'); }, 260);
+}
+
+/* pedido em dois passos: 1) o quê, as perguntas do drink e quantos  2) confere e confirma.
+   Renato 27/11: caipirinha pergunta açúcar ou adoçante; caipivodka, a fruta e açúcar ou adoçante (sql/680).
+   Renato 13/12: só bebida, e toda bebida sai no Bar do 2º piso (p_retirar 'cima'). */
+function abrirItem(id, codIni, qtdIni, respIni) {
+  const m = bebidas().find(x => x.id === id); if (!m) return;
+  let cod = codIni || m.opcoes[0].cod, qtd = qtdIni || 1, passo = 1, enviando = false;
+  if (!m.opcoes.some(o => o.cod === cod)) cod = m.opcoes[0].cod;
+  const pergs = m.perguntas || [];
+  const resp = pergs.map((_, i) => (respIni && respIni[i]) || null);
+  const falta = () => resp.some(r => !r);
+  const pintar = () => {
+    const op = m.opcoes.find(o => o.cod === cod);
+    const nomeOp = m.nome + (op.rotulo && m.opcoes.length > 1 ? ' · ' + op.rotulo : '') + resp.filter(Boolean).map(r => ' · ' + r).join('');
+    if (passo === 1) {
+      abrirFolha(`
+        <h3>${esc(m.nome)}</h3>
+        ${m.chamada ? `<div class="chamada">${esc(m.chamada)}</div>` : ''}
+        ${m.descricao ? `<p class="d">${esc(m.descricao)}</p>` : ''}
+        ${m.opcoes.length > 1 ? `<div class="rot">Qual?</div><div class="chips">${m.opcoes.map(o =>
+          `<button class="chip ${o.cod === cod ? 'on' : ''}" data-cod="${o.cod}">${esc(o.rotulo)} · ${brl(o.preco)}</button>`).join('')}</div>` : ''}
+        ${podePedir() ? pergs.map((pg, i) => `<div class="rot">${esc(pg.p)}</div><div class="chips">${pg.op.map((o, j) =>
+          `<button class="chip ${resp[i] === o ? 'on' : ''}" data-perg="${i}" data-resp="${j}">${esc(o)}</button>`).join('')}</div>`).join('') : ''}
+        ${podePedir() ? `<div class="rot">Quantos?</div>
+          <div class="qtd"><button id="menos" aria-label="menos">−</button><span>${qtd}</span><button id="mais" aria-label="mais">+</button></div>
+          <button class="pedir" id="seguir" ${falta() ? 'disabled' : ''}><span>${falta() ? 'Escolha acima' : 'Pedir'}</span><span>${brl(op.preco * qtd)}</span></button>`
+        : (D.vitrine ? '<p class="d" style="margin-top:16px">Para pedir, abra o seu link do WhatsApp. Sem celular? Peça a um garçom.</p>'
+          : D.eu.pulseira == null ? '<p class="d" style="margin-top:16px">Falta ligar a sua pulseira: fale com alguém da equipe.</p>'
+          : '<div class="aviso">Sua conta já foi paga. Fale com o caixa para abrir de novo.</div>')}
+        <button class="bt so-texto" id="fechar-item" style="width:100%;margin-top:8px">Fechar</button>`);
+      $('#fechar-item').onclick = fecharFolha;
+      document.querySelectorAll('[data-cod]').forEach(b => b.onclick = () => { cod = b.dataset.cod; pintar(); });
+      if (!podePedir()) return;
+      const fol = $('#folha'), topo = () => fol.scrollTop;
+      document.querySelectorAll('[data-perg]').forEach(b => b.onclick = () => {
+        const y = topo(); resp[+b.dataset.perg] = pergs[+b.dataset.perg].op[+b.dataset.resp]; pintar(); fol.scrollTop = y; });
+      $('#menos').onclick = () => { const y = topo(); if (qtd > 1) { qtd--; pintar(); fol.scrollTop = y; } };
+      $('#mais').onclick = () => { const y = topo(); if (qtd < 10) { qtd++; pintar(); fol.scrollTop = y; } };
+      $('#seguir').onclick = () => { if (falta()) return; passo = 2; pintar(); };
+      return;
+    }
+    // passo 2: confere e confirma (o pedido vai para o bar e para a conta: confirmar antes)
+    abrirFolha(`
+      <div class="volta-linha"><button class="voltar" id="voltar">Voltar</button><span>Confira o pedido</span></div>
+      <div class="confere">
+        <div class="lin"><span>${qtd}<span class="vz">×</span> ${esc(nomeOp)}</span><span>${brl(op.preco * qtd)}</span></div>
+        <div class="onde">${TACA}<span>Retire no <b>${BAR}</b>, mostrando o voucher no balcão.</span></div>
+      </div>
+      <button class="pedir" id="pedir"><span>${enviando ? 'Enviando…' : 'Confirmar pedido'}</span><span>${brl(op.preco * qtd)}</span></button>
+      <div id="msg"></div>`);
+    $('#voltar').onclick = () => { passo = 1; pintar(); };
+    $('#pedir').onclick = async () => {
+      if (enviando) return;
+      enviando = true; $('#pedir').disabled = true; $('#pedir span').textContent = 'Enviando…';
+      try {
+        const r = await rpc('ev_pedir', {p_token: token, p_item: m.id, p_cod: cod, p_qtd: qtd, p_local: null,
+          p_retirar: 'cima', p_bistro: null, p_escolhas: pergs.length ? resp : null});
+        D = await rpc('ev_cliente', {p_token: token});
+        desenhar();
+        abrirVoucher(D.conta.itens.find(x => x.voucher === r.voucher), true);
+      } catch (e) {
+        enviando = false; $('#pedir').disabled = false; $('#pedir span').textContent = 'Tentar de novo';
+        const txt = {conta_ja_paga:'Sua conta já foi paga. Fale com o caixa para abrir de novo.',
+                     sem_pulseira:'Falta a sua pulseira: fale com alguém da equipe.',
+                     evento_fechado:'Os pedidos pelo celular foram encerrados. Fale com um garçom.',
+                     escolha_o_bar:'Não consegui escolher o bar. Toque em "Tentar de novo".',
+                     sem_preco:'Essa bebida saiu do cardápio agora. Escolha outra, por favor.',
+                     escolha_invalida:'Volte e escolha de novo as opções do drink.'}[e.codigo]
+          || 'Não consegui enviar. O pedido NÃO foi feito. Confira a internet e toque em "Tentar de novo".';
+        $('#msg').innerHTML = `<div class="aviso">${esc(txt)}</div>`;
+      }
+    };
+  };
+  pintar();
+}
+
+/* "Peguei": a pessoa confirma que pegou e o pedido sai da tela do bar */
+function confirmarRecebi(p) {
+  if (!p) return;
+  abrirFolha(`<div class="voucher">
+    <h3>Já está com a bebida na mão?</h3>
+    <p class="d" style="margin-top:6px">${p.qtd}<span class="vz">×</span> ${esc(p.nome)}</p>
+    <div style="display:grid;gap:10px;margin-top:18px">
+      <button class="bt terra" style="padding:16px;font-size:18px" id="sim">Sim, peguei</button>
+      <button class="bt linha" style="padding:12px" id="nao">Ainda não</button>
+    </div><div id="rc-msg"></div></div>`);
+  $('#nao').onclick = fecharFolha;
+  $('#sim').onclick = async () => {
+    $('#sim').disabled = true;
+    try {
+      await rpc('ev_cliente_recebi', {p_token: token, p_voucher: p.voucher});
+      if (navigator.vibrate) navigator.vibrate(30);
+      D = await rpc('ev_cliente', {p_token: token});
+      desenhar();
+      abrirFolha(`<div class="voucher"><p class="vou-ok sobe">Saúde${comNome()}!</p>
+        <p class="vou-sub">Quando quiser outra, é só voltar ao cardápio.</p>
+        <button class="bt linha" style="padding:12px;width:100%" id="ok">Fechar</button></div>`);
+      $('#ok').onclick = fecharFolha;
+    } catch (e) {
+      $('#sim').disabled = false;
+      $('#rc-msg').innerHTML = '<div class="aviso">Não consegui confirmar. Confira a internet e tente de novo.</div>';
+    }
+  };
+}
+
+/* ---------------------------------------------------------------- aniversário
+   Pedido no WhatsApp antes do link; se faltar, a primeira tela pergunta (finalidade dita ao lado, P12). */
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ANIV_TXT = 'Só dia e mês. A gente quer te chamar para fazer a sua festa aqui.';
+let anivPulou = false; try { anivPulou = !!sessionStorage.getItem('samba_aniv_pulou'); } catch {}
+const anivChave = () => 'samba_aniv_nao_' + (token || '');
+const anivRecusou = () => le(anivChave()) === '1';
+const anivRasc = () => { try { return JSON.parse(le('samba_aniv_rasc') || 'null') || {}; } catch { return {}; } };
+let anivFeito = '';
+const anivPergunta = () => !!(D && !D.vitrine && D.eu && !D.eu.tem_aniversario && !anivRecusou());
+function anivCartao(topo) {
+  const r = anivRasc();
+  return `<div class="aniv" id="aniv"><div class="rot">Quando é o seu aniversário?</div>
+    <p class="d">${ANIV_TXT}</p>
+    <div class="sel"><select id="aniv-d" aria-label="dia"><option value="">dia</option>${Array.from({length:31},(_,i)=>`<option${+r.d === i + 1 ? ' selected' : ''}>${i+1}</option>`).join('')}</select>
+    <select id="aniv-m" aria-label="mês"><option value="">mês</option>${MESES.map((m,i)=>`<option value="${i+1}"${+r.m === i + 1 ? ' selected' : ''}>${m}</option>`).join('')}</select></div>
+    <div class="aniv-bts"><button class="bt terra" id="aniv-ok">Salvar</button>
+      ${topo ? '<button class="bt linha" id="aniv-recusa">Prefiro não dizer</button>' : '<button class="bt linha" id="aniv-nao">Agora não</button>'}</div>
+    ${topo ? '' : '<button class="aniv-recusa-mini" id="aniv-recusa">Prefiro não dizer</button>'}
+    <div id="aniv-msg"></div></div>`;
+}
+function anivTopoHtml() {
+  if (anivFeito && !D.vitrine) return `<div class="aniv" id="aniv">${anivFeito}</div>`;
+  if (!anivPergunta() || D.eu.liberada || (D.conta && D.conta.itens.length)) return '';
+  return anivCartao(true);
+}
+function anivHtml() {
+  if (!anivPergunta() || anivPulou) return '';
+  return anivCartao(false);
+}
+function ligarAniv() {
+  if (!$('#aniv') || !$('#aniv-ok')) return;
+  const rasc = () => guarda('samba_aniv_rasc', JSON.stringify({d: $('#aniv-d').value, m: $('#aniv-m').value}));
+  $('#aniv-d').onchange = rasc; $('#aniv-m').onchange = rasc;
+  const nao = $('#aniv-nao');
+  if (nao) nao.onclick = () => { anivPulou = true; try { sessionStorage.setItem('samba_aniv_pulou', '1'); } catch {} $('#aniv').remove(); };
+  $('#aniv-recusa').onclick = () => {
+    guarda(anivChave(), '1'); guarda('samba_aniv_rasc', null);
+    anivFeito = '<p style="margin:0">Tudo bem. A gente não pergunta mais.</p>';
+    $('#aniv').innerHTML = anivFeito;
+  };
+  $('#aniv-ok').onclick = async () => {
+    const d = +$('#aniv-d').value, m = +$('#aniv-m').value, bt = $('#aniv-ok');
+    if (!d || !m) { $('#aniv-msg').innerHTML = '<div class="aviso">Escolha o dia e o mês. Ou toque em "Prefiro não dizer".</div>'; return; }
+    bt.disabled = true; bt.textContent = 'Salvando…';
+    try {
+      await rpc('ev_cliente_aniversario', {p_token: token, p_dia: d, p_mes: m});
+      D.eu.tem_aniversario = true;
+      guarda('samba_aniv_rasc', null);
+      anivFeito = `<p style="margin:0">Anotado: <b>${d} de ${MESES[m-1]}</b>. Grazie!</p>`;
+      $('#aniv').innerHTML = anivFeito;
+    } catch (e) {
+      bt.disabled = false; bt.textContent = 'Salvar';
+      $('#aniv-msg').innerHTML = `<div class="aviso">${e.codigo === 'data_invalida' ? 'Essa data não existe. Confira o dia.' : 'Não consegui salvar. Sua resposta continua aqui: tente de novo.'}</div>`;
+    }
+  };
+}
+
+/* ---------------------------------------------------------------- voucher */
+function qrSvg(texto) {
+  const q = qrcode(0, 'M'); q.addData(texto); q.make();
+  return q.createSvgTag({cellSize: 6, margin: 2, scalable: true});
+}
+function abrirVoucher(p, novo) {
+  if (!p) return;
+  abrirFolha(`<div class="voucher">
+    ${novo ? `<p class="vou-ok sobe">Perfetto!</p><p class="vou-sub">Mostre este voucher no balcão do ${BAR}.</p>` : ''}
+    <div class="bilhete ${p.entregue ? 'entregue' : ''}">
+      <div class="b-casa">SPESSO · SAMBA</div>
+      <div class="b-onda" aria-hidden="true"></div>
+      <div class="b-nome">${pn()}</div>
+      <div class="b-mesa">MESA ${D.eu.pulseira}</div>
+      <div class="b-item">${p.qtd}<span class="vz">×</span> ${esc(p.nome)}</div>
+      ${p.entregue ? '<div class="carimbo">Entregue</div>' : `<div class="qr">${qrSvg(EQUIPE + 'V-' + p.voucher)}</div>`}
+      <div class="b-cod">${p.voucher}</div>
+      <div class="corte"></div>
+      <div class="b-onde">Retire no ${BAR}</div>
+    </div>
+    <div style="display:grid;gap:8px;margin-top:16px">
+      ${p.entregue ? '' : '<button class="bt terra" style="padding:16px;font-size:18px" id="recebi">Peguei</button>'}
+      <button class="bt so-texto" style="padding:12px" id="ok">Fechar</button>
+    </div></div>`);
+  $('#ok').onclick = fecharFolha;
+  const rb = $('#recebi'); if (rb) rb.onclick = () => confirmarRecebi(p);
+}
+
+/* atualiza sozinho (status do voucher, conta) sem atrapalhar quem está escolhendo */
+setInterval(() => {
+  if (document.hidden || !token || !D || D.vitrine) return;
+  const folhaAberta = !$('#folha').classList.contains('oculto');
+  const y = window.scrollY;
+  rpc('ev_cliente', {p_token: token}).then(d => {
+    $('#rede').classList.add('oculto');
+    if (folhaAberta) { D = d; return; }
+    const mudou = JSON.stringify(d) !== JSON.stringify(D);
+    const virou = D && D.eu && (D.eu.pulseira !== d.eu.pulseira || D.eu.liberada !== d.eu.liberada);
+    D = d;
+    if (virou) { desenhar(); window.scrollTo(0, y); return; }
+    const escolhendo = document.activeElement && document.activeElement.closest && document.activeElement.closest('#aniv');
+    if (mudou && aba === 'cardapio') {          // no cardápio não redesenha (ela pode estar rolando): só o contador
+      const ativos = d.conta ? d.conta.itens.filter(i => !i.entregue).length : 0, b = $('.nav [data-aba="pedidos"]');
+      if (b) b.innerHTML = 'Pedidos e conta' + (ativos ? `<span class="cont">${ativos}</span>` : '');
+    } else if (mudou && !escolhendo) {
+      const ad = $('#aniv-d') ? $('#aniv-d').value : '', am = $('#aniv-m') ? $('#aniv-m').value : '';
+      desenhar(); window.scrollTo(0, y);
+      if ($('#aniv-d')) { $('#aniv-d').value = ad; $('#aniv-m').value = am; }
+    }
+  }).catch(() => $('#rede').classList.remove('oculto'));
+}, 8000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && D) carregar(); });
+window.addEventListener('online', carregar);
+
+carregar();
+</script>
+</body>
+</html>
