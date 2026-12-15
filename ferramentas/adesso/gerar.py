@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Cardápio Spesso Adesso (Botafogo Praia Shopping): lê os 3 PDFs e gera
    adesso/{pt,en,es}/index.html, adesso/index.html, as imagens, os PDFs leves
-   e o cartaz A4 com os 3 QR codes.
+   e o cartaz A4 com um QR code só (abre /adesso/, onde o cliente escolhe o idioma).
 
    Cardápio mudou: trocar os nomes em PDFS e DATA, rodar `py gerar.py`, commitar.
    Os endereços não mudam, então o cartaz impresso continua valendo.
@@ -27,7 +27,7 @@ PDFS = {
     "es": MIX / "[Cardápio ADESSO] 15 de dezembro de 2026 - ESPANHOL.pdf",
 }
 CARTAZ_ANTIGO = MIX / "[ADESSO] QR Codes - antigos.pdf"
-CARTAZ_NOVO = MIX / "[ADESSO] QR Codes - 3 idiomas A4.pdf"
+CARTAZ_NOVO = MIX / "[ADESSO] QR Code - A4.pdf"
 BASE = "https://spesso.com.br/adesso/"
 AZUL = "#135194"
 
@@ -302,21 +302,24 @@ def cartaz():
     img = d.extract_image(xref)
     fundo = f'data:image/{img["ext"]};base64,' + base64.b64encode(img["image"]).decode()
     lg = "data:image/svg+xml;base64," + base64.b64encode((OUT / "img/logo.svg").read_bytes()).decode()
-    blocos = "".join(f'<div class="b">{letreiro("MENU " + T[k]["nome"].upper())}<div class="q">{qr_svg(BASE + k + "/")}</div></div>' for k in T)
-    doc = f"""<!DOCTYPE html><meta charset="utf-8"><title>Spesso Adesso · Cardápio em 3 idiomas</title><style>
+    nomes = "".join(f"<p>{letreiro(x)}</p>" for x in ("MENU",))
+    linguas = "<i></i>".join(f"<span>{v['nome']}</span>" for v in T.values())
+    doc = f"""<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap"><title>Spesso Adesso · Cardápio</title><style>
 @page{{size:210mm 297mm;margin:0}}*{{box-sizing:border-box;margin:0}}
 body{{width:210mm;height:297mm;position:relative;overflow:hidden;color:{AZUL};background:#fff}}
 .fundo{{position:absolute;inset:0;width:210mm;height:297mm}}
 .col{{position:absolute;left:78mm;right:8mm;top:0;bottom:0;display:flex;flex-direction:column;align-items:center}}
-.logo{{width:84mm;margin-top:15mm}}
-.b{{display:flex;flex-direction:column;align-items:center;margin-top:5.5mm}}
-.let{{height:12.5mm;display:block}}
-.q{{width:56mm;height:56mm;border:.6mm solid {AZUL};padding:5.5mm;margin-top:.5mm;background:#fff}}.q svg{{width:100%;height:100%;display:block}}
-</style><img class="fundo" src="{fundo}"><div class="col"><img class="logo" src="{lg}">{blocos}</div>"""
+.logo{{width:104mm;margin-top:36mm}}
+.nomes{{margin-top:12mm}}.nomes p{{display:flex;justify-content:center}}
+.let{{height:30mm;display:block}}
+.q{{width:92mm;height:92mm;border:.8mm solid {AZUL};padding:9mm;margin-top:7mm;background:#fff}}.q svg{{width:100%;height:100%;display:block}}
+.linguas{{display:flex;align-items:center;gap:3.5mm;margin-top:8mm;font:600 5.4mm Montserrat,sans-serif}}.linguas i{{width:1.3mm;height:1.3mm;border-radius:50%;background:{AZUL}}}
+</style><img class="fundo" src="{fundo}"><div class="col"><img class="logo" src="{lg}"><div class="nomes">{nomes}</div><div class="q">{qr_svg(BASE)}</div><div class="linguas">{linguas}</div></div>"""
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page()
-        pg.set_content(doc, wait_until="load")
+        pg.set_content(doc, wait_until="networkidle")
+        pg.evaluate("document.fonts.ready")
         pg.pdf(path=str(CARTAZ_NOVO), width="210mm", height="297mm", print_background=True, prefer_css_page_size=True)
         b.close()
     print("cartaz:", CARTAZ_NOVO, len(fitz.open(CARTAZ_NOVO)), "página(s)")
